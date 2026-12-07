@@ -6,7 +6,7 @@ Official public distribution portal for prebuilt **AssetHelix** CLI binaries, SH
 
 - **Landing Page & Measured Benchmarks**: https://mtdewwolf.github.io/assethelix-releases/
 - **Downloads**: https://github.com/mtdewwolf/assethelix-releases/releases
-- **Early Access & Pilots**: [Join Founding Waitlist](https://github.com/mtdewwolf/assethelix-releases/issues/new?template=founding-waitlist.yml) · [Apply for Studio Pilot](https://github.com/mtdewwolf/assethelix-releases/issues/new?template=studio-pilot.yml) · [Contact Sales](https://github.com/mtdewwolf/assethelix-releases/issues/new?template=contact.yml)
+- **Early Access & Pilots**: [Join Founding Waitlist](https://assethelix.lakebed.app/?track=waitlist#early-access) · [Apply for Studio Pilot](https://assethelix.lakebed.app/?track=studio-pilot#early-access) · [Contact Sales](https://assethelix.lakebed.app/?track=sales#early-access)
 
 > **Forensic Integrity Notice:** All watermark algorithms are explicitly labeled **Experimental** with measured, documented durability boundaries (37/39 cases passed, 0 false positives across 8 negative controls; 2 documented 3D limits: `vertex_noise_0.25pct` and `partial_geometry_65pct`). Watermark recovery and intrinsic fingerprint similarity are kept strictly separate as distinct evidence classes. Verification (`verify`, `compare`, and vault audit reads) is free forever.
 
