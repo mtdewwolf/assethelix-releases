@@ -38,7 +38,6 @@ sha256sum -c assethelix-x86_64-unknown-linux-gnu.tar.gz.sha256
 shasum -a 256 -c assethelix-aarch64-apple-darwin.tar.gz.sha256
 ```
 
-*(Pre-rename `v0.1.x` and `v2.0.0` archives use the legacy `assetdna-*` naming and are kept for historical reference.)*
 
 ## Security Reporting
 
