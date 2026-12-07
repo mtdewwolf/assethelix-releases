@@ -3,69 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AssetDNA — Local-First Multi-Media Digital Asset Forensics &amp; Provenance</title>
+<title>AssetHelix — Local-First Multi-Media Digital Asset Forensics &amp; Provenance</title>
 <meta name="description" content="Local-first protection, intrinsic fingerprinting, and cryptographic provenance verification for 3D Meshes (GLB / glTF 2.0), Standalone 2D Images (PNG, JPEG, WebP), and Standalone Audio (WAV, FLAC, MP3, OGG).">
-<meta name="theme-color" content="#0a0b0e">
+<meta name="theme-color" content="#07090d">
+<!-- Launch configuration. Leave assethelix-billing-url empty until Stripe checkout is live:
+     pricing CTAs then route to the waitlist / pilot / contact forms below. Set
+     assethelix-contact-url (e.g. a mailto: or form URL) to override the contact CTA. -->
+<meta name="assethelix-billing-url" content="">
+<meta name="assethelix-contact-url" content="">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AssetDNA — Local-First Multi-Media Digital Asset Forensics &amp; Provenance">
+<meta property="og:title" content="AssetHelix — Local-First Multi-Media Digital Asset Forensics &amp; Provenance">
 <meta property="og:description" content="Embed keyed watermarks into non-destructive derivative exports, sign Ed25519 provenance manifests, and inspect measured evidence for 3D, 2D, and audio assets locally.">
-<meta property="og:url" content="https://mtdewwolf.github.io/assetdna-releases/">
-<meta property="og:image" content="https://mtdewwolf.github.io/assetdna-releases/og-card.png">
+<meta property="og:url" content="https://mtdewwolf.github.io/assethelix-releases/">
+<meta property="og:image" content="https://mtdewwolf.github.io/assethelix-releases/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AssetDNA — Local-First Digital Asset Forensics">
+<meta name="twitter:title" content="AssetHelix — Local-First Digital Asset Forensics">
 <meta name="twitter:description" content="Rust-powered local-first provenance, intrinsic fingerprinting, and experimental watermarking for 3D GLB, 2D images, and audio.">
-<meta name="twitter:image" content="https://mtdewwolf.github.io/assetdna-releases/og-card.png">
+<meta name="twitter:image" content="https://mtdewwolf.github.io/assethelix-releases/og-card.png">
 <style>
   :root {
-    --bg-0: #0a0b0e;
-    --bg-1: #111318;
-    --bg-2: #171a21;
-    --bg-3: #1e222b;
-    --border: #262b36;
-    --border-hi: #363d4d;
-    --text-0: #f3f4f6;
-    --text-1: #b4bccb;
-    --text-2: #7a8499;
-    --magenta: #db2777;
-    --magenta-soft: rgba(219, 39, 119, 0.14);
-    --magenta-glow: rgba(219, 39, 119, 0.35);
+    --bg-0: #07090d;
+    --bg-1: #0d1119;
+    --bg-2: #131926;
+    --bg-3: #1a2233;
+    --border: #222a3a;
+    --border-hi: #344058;
+    --text-0: #f8fafc;
+    --text-1: #cbd5e1;
+    --text-2: #8a97ad;
+    --magenta: #f43f8e;
+    --magenta-deep: #db2777;
+    --magenta-soft: rgba(244, 63, 142, 0.14);
+    --magenta-glow: rgba(244, 63, 142, 0.32);
+    --violet: #8b5cf6;
     --cyan: #22d3ee;
     --cyan-soft: rgba(34, 211, 238, 0.12);
     --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.13);
+    --amber-soft: rgba(245, 158, 11, 0.14);
     --emerald: #10b981;
-    --emerald-soft: rgba(16, 185, 129, 0.13);
+    --emerald-soft: rgba(16, 185, 129, 0.14);
     --rose: #f43f5e;
-    --rose-soft: rgba(244, 63, 94, 0.13);
+    --rose-soft: rgba(244, 63, 94, 0.14);
     --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --radius: 6px;
+    --radius: 10px;
+    --radius-sm: 6px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; background: var(--bg-0); color: var(--text-0); }
   body {
     margin: 0;
     font-family: var(--sans);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.62;
     background:
-      radial-gradient(circle at 82% 8%, rgba(219, 39, 119, 0.08), transparent 36%),
-      radial-gradient(circle at 12% 24%, rgba(34, 211, 238, 0.05), transparent 34%),
-      linear-gradient(180deg, var(--bg-0) 0%, #0d0f14 100%);
+      radial-gradient(circle at 84% 6%, rgba(244, 63, 142, 0.11), transparent 36%),
+      radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.08), transparent 34%),
+      radial-gradient(circle at 50% 62%, rgba(139, 92, 246, 0.05), transparent 45%),
+      linear-gradient(180deg, var(--bg-0) 0%, #0a0e16 100%);
     color: var(--text-0);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Subtle precision grid overlay */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 32px 32px;
+      linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 36px 36px;
   }
 
   a { color: inherit; text-decoration: none; }
@@ -73,15 +83,15 @@
 
   .skip-link {
     position: absolute; left: -9999px; top: 0;
-    background: var(--magenta); color: #fff; padding: 8px 14px; z-index: 100;
+    background: var(--magenta-deep); color: #fff; padding: 8px 14px; z-index: 100; border-radius: 4px;
   }
   .skip-link:focus { left: 12px; top: 12px; }
 
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 
-  /* Top telemetry strip */
+  /* Telemetry Strip */
   .telemetry-bar {
-    background: #07080a;
+    background: rgba(6, 8, 13, 0.96);
     border-bottom: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 11px;
@@ -90,366 +100,562 @@
   }
   .telemetry-inner {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 7px 24px; max-width: 1200px; margin: 0 auto;
+    gap: 12px; padding: 7px 24px; max-width: 1220px; margin: 0 auto;
   }
   .telemetry-group { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .dot {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--emerald); margin-right: 6px; box-shadow: 0 0 8px var(--emerald);
+    background: var(--emerald); margin-right: 6px; box-shadow: 0 0 10px var(--emerald);
   }
   .mono-val { color: var(--text-0); }
   .mono-mag { color: var(--magenta); }
   .mono-cya { color: var(--cyan); }
   .mono-amb { color: var(--amber); }
 
-  /* Header */
+  /* Sticky Header */
   header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(10, 11, 14, 0.86);
-    backdrop-filter: blur(12px);
+    background: rgba(7, 9, 13, 0.84);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .nav-inner {
     display: flex; align-items: center; justify-content: space-between;
-    height: 62px; gap: 16px;
+    height: 66px; gap: 16px;
   }
   .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 700; letter-spacing: -0.02em; font-size: 16px;
+    display: inline-flex; align-items: center; gap: 11px;
+    font-weight: 800; letter-spacing: -0.03em; font-size: 18px;
   }
-  .brand-mark {
-    width: 28px; height: 28px; border-radius: 5px;
-    border: 1px solid var(--magenta);
-    background: linear-gradient(135deg, rgba(219,39,119,0.28), rgba(34,211,238,0.12));
-    display: grid; place-items: center;
-    font-family: var(--mono); font-size: 11px; color: #fff;
-  }
+  .brand-svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .brand-word span { color: var(--magenta); }
   .brand-sub {
-    font-family: var(--mono); font-size: 10px; color: var(--text-2);
-    border: 1px solid var(--border-hi); padding: 2px 6px; border-radius: 3px;
-    text-transform: uppercase; letter-spacing: 0.08em;
+    font-family: var(--mono); font-size: 10px; font-weight: 600;
+    color: var(--text-2); text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-1);
   }
   nav ul {
-    display: flex; list-style: none; margin: 0; padding: 0; gap: 22px;
-    font-size: 13px; color: var(--text-1);
+    display: flex; align-items: center; gap: 24px;
+    list-style: none; margin: 0; padding: 0;
+  }
+  nav a {
+    font-size: 13.5px; font-weight: 500; color: var(--text-1);
+    transition: color 0.15s ease;
   }
   nav a:hover { color: var(--text-0); }
   .nav-actions { display: flex; align-items: center; gap: 10px; }
 
+  /* Buttons */
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 9px 15px; border-radius: var(--radius);
-    font-size: 13px; font-weight: 600; cursor: pointer;
-    border: 1px solid transparent; transition: all 0.16s ease;
-    font-family: var(--sans);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 16px; border-radius: var(--radius-sm);
+    font-size: 13.5px; font-weight: 600; line-height: 1.2;
+    cursor: pointer; border: 1px solid transparent;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
+  .btn:hover { transform: translateY(-1px); }
   .btn-primary {
-    background: var(--magenta); color: #fff;
-    box-shadow: 0 0 0 1px rgba(219,39,119,0.4), 0 8px 24px -8px var(--magenta-glow);
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-deep) 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px -8px var(--magenta-glow);
   }
-  .btn-primary:hover { background: #be185d; }
+  .btn-primary:hover { box-shadow: 0 10px 28px -6px rgba(244, 63, 142, 0.5); }
   .btn-ghost {
-    background: var(--bg-2); color: var(--text-0); border-color: var(--border-hi);
+    background: rgba(19, 25, 38, 0.72);
+    border-color: var(--border);
+    color: var(--text-0);
   }
-  .btn-ghost:hover { border-color: var(--text-2); background: var(--bg-3); }
+  .btn-ghost:hover { border-color: var(--border-hi); background: var(--bg-2); }
+
+  /* Sections */
+  section { padding: 76px 0; position: relative; }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 34px;
+  }
+  .section-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.14em; color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .section-kicker::before {
+    content: ""; width: 18px; height: 1px; background: var(--cyan); opacity: 0.7;
+  }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.028em; line-height: 1.15; }
+  h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
+  h3 { font-size: 17px; font-weight: 700; }
+  .section-desc { color: var(--text-1); max-width: 720px; margin: 12px 0 0; font-size: 15px; }
 
   /* Hero */
-  .hero {
-    padding: 60px 0 56px;
-    border-bottom: 1px solid var(--border);
-  }
+  .hero { padding: 62px 0 68px; border-bottom: 1px solid var(--border); }
   .hero-grid {
-    display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 36px; align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: 40px; align-items: center;
   }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--cyan);
-    background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);
-    padding: 4px 10px; border-radius: 3px; margin-bottom: 18px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    color: var(--text-1); padding: 5px 12px; border-radius: 999px;
+    background: rgba(19, 25, 38, 0.85); border: 1px solid var(--border-hi);
+    margin-bottom: 18px;
   }
-  h1 {
-    font-size: clamp(32px, 4.4vw, 52px);
-    line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px;
-    font-weight: 750;
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); }
+  .hero h1 {
+    font-size: clamp(34px, 4.2vw, 52px); font-weight: 800; line-height: 1.07;
+    letter-spacing: -0.036em; margin-bottom: 18px;
   }
-  h1 .accent { color: var(--magenta); }
+  .hero h1 .accent {
+    background: linear-gradient(95deg, #ff63ab 0%, #f43f8e 42%, #22d3ee 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .hero-lead {
-    font-size: 16px; color: var(--text-1); margin: 0 0 26px; max-width: 56ch;
+    color: var(--text-1); font-size: 16px; line-height: 1.66; margin: 0 0 26px; max-width: 560px;
   }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 28px; }
 
   .spec-strip {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    border-top: 1px solid var(--border); padding-top: 20px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    padding-top: 22px; border-top: 1px solid var(--border);
   }
   .spec-item {
-    background: var(--bg-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 11px 13px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(13, 17, 25, 0.72); border: 1px solid var(--border);
   }
+  .spec-icon {
+    width: 30px; height: 30px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg-2); border: 1px solid var(--border-hi); color: var(--cyan); flex-shrink: 0;
+  }
+  .spec-icon svg { width: 16px; height: 16px; }
   .spec-label {
-    font-family: var(--mono); font-size: 10px; text-transform: uppercase;
-    color: var(--text-2); letter-spacing: 0.06em; display: block;
+    display: block; font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2);
   }
-  .spec-value {
-    font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text-0);
-    margin-top: 3px; display: block;
-  }
+  .spec-value { display: block; font-size: 13px; font-weight: 700; color: var(--text-0); }
 
-  /* Interactive Instrument Viewport */
+  /* Interactive Instrument Panel */
   .instrument-panel {
-    background: var(--bg-1);
+    background: linear-gradient(180deg, #0f1420 0%, #090c13 100%);
     border: 1px solid var(--border-hi);
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    box-shadow:
+      0 26px 64px -24px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset;
   }
   .panel-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px; background: var(--bg-2); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 14px;
+    background: rgba(7, 9, 13, 0.9); border-bottom: 1px solid var(--border);
     font-family: var(--mono); font-size: 11px; color: var(--text-2);
   }
-  .panel-dots { display: flex; gap: 6px; align-items: center; }
-  .panel-dots span {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--border-hi);
+  .panel-left { display: flex; align-items: center; gap: 10px; }
+  .panel-dots { display: flex; gap: 6px; }
+  .panel-dots span { width: 8px; height: 8px; border-radius: 50%; background: #2d3648; }
+  .panel-dots span:nth-child(1) { background: #f43f5e; opacity: 0.85; }
+  .panel-dots span:nth-child(2) { background: #f59e0b; opacity: 0.85; }
+  .panel-dots span:nth-child(3) { background: #10b981; opacity: 0.85; }
+
+  .mode-tabs {
+    display: inline-flex; gap: 4px; padding: 3px;
+    background: var(--bg-1); border: 1px solid var(--border); border-radius: 7px;
   }
-  .panel-dots span:first-child { background: var(--magenta); }
+  .mode-tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 5px; border: 0;
+    background: transparent; color: var(--text-2);
+    font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .mode-tab svg { width: 13px; height: 13px; }
+  .mode-tab[aria-selected="true"] {
+    background: var(--bg-3); color: var(--text-0);
+    box-shadow: 0 0 0 1px var(--border-hi) inset;
+  }
+
   .canvas-wrap {
-    position: relative; height: 370px; background: #090b0f; overflow: hidden;
+    position: relative; height: 356px;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.06), transparent 62%),
+      radial-gradient(circle at 52% 52%, rgba(244, 63, 142, 0.06), transparent 52%),
+      #080b11;
   }
-  #torusCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
-  #torusCanvas:active { cursor: grabbing; }
+  #forensicCanvas {
+    width: 100%; height: 100%; display: block; cursor: grab; touch-action: none;
+  }
+  #forensicCanvas:active { cursor: grabbing; }
 
   .hud-overlay {
     position: absolute; inset: 12px; pointer-events: none;
     display: flex; flex-direction: column; justify-content: space-between;
-    font-family: var(--mono); font-size: 11px;
   }
   .hud-top, .hud-bottom {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
   }
   .hud-chip {
-    background: rgba(10, 11, 14, 0.82); border: 1px solid var(--border);
-    padding: 5px 9px; border-radius: 4px; color: var(--text-1);
-    backdrop-filter: blur(4px);
+    font-family: var(--mono); font-size: 11px; color: var(--text-1);
+    background: rgba(7, 9, 13, 0.78); backdrop-filter: blur(8px);
+    border: 1px solid rgba(52, 64, 88, 0.7); border-radius: 5px;
+    padding: 4px 9px;
   }
-  .hud-chip strong { color: var(--text-0); font-weight: 600; }
+  .hud-chip strong { color: var(--text-0); font-weight: 700; }
 
   .layer-controls {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--border); background: var(--bg-2);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border); background: #0a0d14;
   }
   .layer-toggle {
-    appearance: none; background: transparent; border: none;
-    border-right: 1px solid var(--border);
-    padding: 11px 10px; text-align: left; cursor: pointer;
-    color: var(--text-2); font-family: var(--mono); font-size: 11px;
-    transition: background 0.15s, color 0.15s;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 10px 12px; background: transparent; border: 0;
+    border-right: 1px solid var(--border); cursor: pointer; text-align: left;
+    transition: background 0.15s ease;
   }
-  .layer-toggle:last-child { border-right: none; }
-  .layer-toggle:hover { background: var(--bg-3); color: var(--text-0); }
+  .layer-toggle:last-child { border-right: 0; }
+  .layer-toggle:hover { background: rgba(255, 255, 255, 0.03); }
   .layer-toggle[aria-pressed="true"] {
-    background: rgba(219, 39, 119, 0.1); color: var(--text-0);
+    background: rgba(244, 63, 142, 0.08);
     box-shadow: inset 0 2px 0 var(--magenta);
   }
-  .layer-toggle[data-layer="l7"][aria-pressed="true"] {
-    background: rgba(34, 211, 238, 0.09); box-shadow: inset 0 2px 0 var(--cyan);
-  }
-  .layer-toggle[data-layer="l3"][aria-pressed="true"] {
-    background: rgba(245, 158, 11, 0.09); box-shadow: inset 0 2px 0 var(--amber);
-  }
-  .layer-toggle[data-layer="l1"][aria-pressed="true"] {
-    background: rgba(16, 185, 129, 0.09); box-shadow: inset 0 2px 0 var(--emerald);
-  }
-  .layer-code { display: block; font-weight: 700; margin-bottom: 2px; }
-  .layer-sub { display: block; font-size: 10px; opacity: 0.78; }
+  .layer-toggle[data-layer="l1"][aria-pressed="true"] { box-shadow: inset 0 2px 0 var(--emerald); background: rgba(16, 185, 129, 0.07); }
+  .layer-toggle[data-layer="l3"][aria-pressed="true"] { box-shadow: inset 0 2px 0 var(--amber); background: rgba(245, 158, 11, 0.07); }
+  .layer-toggle[data-layer="l7"][aria-pressed="true"] { box-shadow: inset 0 2px 0 var(--cyan); background: rgba(34, 211, 238, 0.07); }
+  .layer-code { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+  .layer-sub { font-size: 11px; color: var(--text-2); }
 
-  /* Sections */
-  section { padding: 68px 0; border-bottom: 1px solid var(--border); }
-  .section-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-    gap: 16px; margin-bottom: 32px;
+  /* Modality Strip */
+  .modality-strip {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 17, 25, 0.55);
   }
-  .section-kicker {
-    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--magenta); margin-bottom: 8px; display: block;
+  .modality-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
   }
-  h2 {
-    font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.025em;
-    margin: 0; line-height: 1.15;
+  .modality-card {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 18px; border-radius: var(--radius);
+    background: var(--bg-1); border: 1px solid var(--border);
+    transition: border-color 0.15s ease;
   }
-  .section-desc { color: var(--text-1); max-width: 58ch; margin: 8px 0 0; }
+  .modality-card:hover { border-color: var(--border-hi); }
+  .icon-box {
+    width: 42px; height: 42px; border-radius: 9px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg-2); border: 1px solid var(--border-hi);
+  }
+  .icon-box svg { width: 21px; height: 21px; }
+  .icon-box.mag { color: var(--magenta); background: var(--magenta-soft); border-color: rgba(244, 63, 142, 0.35); }
+  .icon-box.amb { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); }
+  .icon-box.cya { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(34, 211, 238, 0.35); }
+  .icon-box.eme { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.35); }
+  .modality-card h3 { font-size: 15.5px; margin-bottom: 4px; }
+  .modality-card p { margin: 0; font-size: 13.5px; color: var(--text-1); }
+  .modality-meta {
+    display: inline-block; margin-top: 8px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-2);
+  }
 
-  /* Evidence Layer Cards */
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .badge-exp { background: var(--magenta-soft); color: #ff77b5; border: 1px solid rgba(244, 63, 142, 0.38); }
+  .badge-core { background: var(--cyan-soft); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.38); }
+  .badge-meta { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.38); }
+  .badge-pass { background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .badge-ctrl { background: var(--cyan-soft); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35); }
+  .badge-fail { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
+
+  /* Evidence Split & Cards */
   .evidence-split {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px; margin-bottom: 22px;
   }
   .evidence-banner {
+    padding: 22px; border-radius: var(--radius);
     background: var(--bg-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 20px;
   }
   .evidence-banner.wm { border-left: 3px solid var(--magenta); }
   .evidence-banner.fp { border-left: 3px solid var(--cyan); }
-  .evidence-banner h3 {
-    margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px;
+  .evidence-banner-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
   }
-  .evidence-banner p { margin: 0; font-size: 13.5px; color: var(--text-1); }
+  .evidence-banner p { margin: 0; font-size: 14px; color: var(--text-1); }
 
-  .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cards-4 {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  }
   .card {
-    background: var(--bg-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 20px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(19, 25, 38, 0.72) 0%, rgba(13, 17, 25, 0.92) 100%);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .badge {
-    font-family: var(--mono); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.06em; padding: 3px 7px; border-radius: 3px; font-weight: 600;
+  .card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px;
   }
-  .badge-exp { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
-  .badge-core { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
-  .badge-meta { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
-  .badge-pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16,185,129,0.35); }
-  .badge-fail { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244,63,94,0.35); }
-  .badge-ctrl { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35); }
-
-  .card h3 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
-  .card .algo-id {
-    font-family: var(--mono); font-size: 12px; color: var(--magenta); margin-top: 4px; display: block;
+  .card-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .card-title-row svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .algo-id {
+    display: inline-block; font-family: var(--mono); font-size: 11px; color: var(--cyan);
   }
-  .card p { margin: 0; font-size: 13.5px; color: var(--text-1); }
+  .card p { font-size: 13.5px; color: var(--text-1); margin: 10px 0 16px; }
   .metric-box {
-    background: var(--bg-0); border: 1px solid var(--border);
-    border-radius: 4px; padding: 9px 11px; font-family: var(--mono); font-size: 11.5px;
-    color: var(--text-1);
+    padding: 11px 12px; border-radius: var(--radius-sm);
+    background: rgba(7, 9, 13, 0.7); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text-1); line-height: 1.5;
   }
-  .metric-box strong { color: var(--text-0); }
+  code {
+    font-family: var(--mono); font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px;
+    color: var(--text-0);
+  }
+  .td-mono { font-family: var(--mono); font-size: 12px; }
 
-  /* Adversarial Benchmark Explorer */
-  .bench-toolbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 12px; margin-bottom: 18px;
-  }
-  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filter-btn {
-    background: var(--bg-1); color: var(--text-1); border: 1px solid var(--border-hi);
-    font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 4px;
-    cursor: pointer; transition: all 0.15s;
-  }
-  .filter-btn:hover { color: var(--text-0); border-color: var(--text-2); }
-  .filter-btn.active {
-    background: var(--magenta-soft); color: #fff; border-color: var(--magenta);
-  }
+  /* Benchmarks */
+  #benchmarks { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(10, 13, 20, 0.55); }
   .bench-summary {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px; margin-bottom: 18px;
   }
   .sum-tile {
+    padding: 18px; border-radius: var(--radius);
     background: var(--bg-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 16px;
   }
-  .sum-tile .num { font-family: var(--mono); font-size: 24px; font-weight: 700; display: block; }
-  .sum-tile .lbl { font-size: 12px; color: var(--text-2); }
+  .sum-tile .num {
+    display: block; font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.1;
+  }
+  .sum-tile .lbl { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 6px; }
+
+  .ratio-bar {
+    height: 8px; border-radius: 999px; overflow: hidden; display: flex;
+    background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .ratio-pass { background: var(--emerald); width: 61.54%; }
+  .ratio-ctrl { background: var(--cyan); width: 20.51%; }
+  .ratio-fail { background: var(--rose); width: 17.95%; }
+
+  .bench-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    padding: 6px 12px; border-radius: 6px;
+    background: var(--bg-1); border: 1px solid var(--border);
+    color: var(--text-1); font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--border-hi); color: var(--text-0); }
+  .filter-btn.active {
+    background: var(--magenta-soft); border-color: var(--magenta); color: #fff;
+  }
+  .bench-right { display: flex; align-items: center; gap: 12px; }
+  .bench-search {
+    background: var(--bg-1); border: 1px solid var(--border); color: var(--text-0);
+    border-radius: 6px; padding: 6px 11px; font-family: var(--mono); font-size: 12px;
+    width: 210px;
+  }
+  .bench-search::placeholder { color: var(--text-2); }
 
   .table-wrap {
     overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
     background: var(--bg-1);
   }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
   th {
-    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.06em; color: var(--text-2);
-    background: var(--bg-2); padding: 11px 14px; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-2); background: rgba(7, 9, 13, 0.85);
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
   }
-  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(255,255,255,0.02); }
-  .td-mono { font-family: var(--mono); font-size: 12px; }
+  td { padding: 11px 14px; border-bottom: 1px solid rgba(34, 42, 58, 0.7); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
 
   .integrity-note {
-    margin-top: 16px; padding: 14px 16px;
-    background: rgba(245, 158, 11, 0.07);
-    border: 1px solid rgba(245, 158, 11, 0.28);
-    border-radius: var(--radius); font-size: 13px; color: var(--text-1);
+    margin-top: 18px; padding: 16px 18px; border-radius: var(--radius);
+    background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.28);
+    font-size: 13.5px; color: var(--text-1);
   }
-  .integrity-note strong { color: var(--amber); }
 
-  /* Architecture + CLI Quickstart */
-  .two-col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; }
-  .arch-list { display: grid; gap: 12px; }
+  /* Architecture & CLI */
+  .two-col {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; align-items: start;
+  }
+  .arch-list { display: flex; flex-direction: column; gap: 12px; }
   .arch-row {
+    display: grid; grid-template-columns: 42px 148px 1fr; gap: 12px; align-items: start;
+    padding: 14px; border-radius: var(--radius);
     background: var(--bg-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 16px;
-    display: grid; grid-template-columns: 145px 1fr; gap: 14px; align-items: baseline;
   }
-  .arch-key { font-family: var(--mono); font-size: 12px; color: var(--cyan); font-weight: 600; }
+  .arch-key { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text-0); padding-top: 2px; }
   .arch-val { font-size: 13.5px; color: var(--text-1); }
-  .arch-val code {
-    font-family: var(--mono); font-size: 12px; color: var(--text-0);
-    background: var(--bg-2); padding: 1px 5px; border-radius: 3px;
-  }
 
   .terminal {
-    background: #08090c; border: 1px solid var(--border-hi);
-    border-radius: 8px; overflow: hidden;
+    border-radius: var(--radius); overflow: hidden;
+    background: #06080d; border: 1px solid var(--border-hi);
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8);
   }
   .term-bar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 14px; background: var(--bg-2); border-bottom: 1px solid var(--border);
-    font-family: var(--mono); font-size: 11px; color: var(--text-2);
+    padding: 10px 14px; background: #0c1018; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-2);
   }
   .copy-btn {
-    background: var(--bg-3); color: var(--text-0); border: 1px solid var(--border-hi);
-    font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 4px;
-    cursor: pointer;
+    background: var(--bg-2); border: 1px solid var(--border-hi); color: var(--text-0);
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 5px; cursor: pointer;
   }
   .copy-btn:hover { border-color: var(--magenta); }
   pre {
-    margin: 0; padding: 18px; overflow-x: auto;
-    font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: #d6dde8;
+    margin: 0; padding: 16px; overflow-x: auto;
+    font-family: var(--mono); font-size: 12.2px; line-height: 1.65; color: var(--text-1);
   }
-  .c-dim { color: #647087; }
-  .c-cmd { color: var(--cyan); }
-  .c-flag { color: var(--amber); }
-  .c-ok { color: var(--emerald); }
-  .c-mag { color: var(--magenta); }
+  .c-dim { color: #64748b; }
+  .c-cmd { color: #f8fafc; font-weight: 600; }
+  .c-flag { color: #67e8f9; }
+  .c-ok { color: #34d399; }
+  .c-mag { color: #ff77b5; }
 
+  /* Pricing & Licensing */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  }
+  .price-card {
+    background: linear-gradient(180deg, rgba(19, 25, 38, 0.92), rgba(11, 15, 24, 0.96));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: rgba(244, 63, 142, 0.55);
+    box-shadow: 0 0 0 1px rgba(244, 63, 142, 0.18), 0 18px 42px rgba(244, 63, 142, 0.08);
+  }
+  .price-badge {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border-hi); color: var(--text-2); background: rgba(13, 17, 25, 0.8);
+  }
+  .price-card.featured .price-badge {
+    border-color: rgba(244, 63, 142, 0.45); color: var(--magenta); background: var(--magenta-soft);
+  }
+  .price-name { font-size: 18px; font-weight: 700; margin: 0; color: var(--text-0); }
+  .price-amount {
+    font-family: var(--mono); font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--text-0);
+  }
+  .price-amount span { font-size: 12.5px; font-weight: 400; color: var(--text-2); }
+  .price-desc { font-size: 13px; color: var(--text-2); margin: 0; min-height: 40px; }
+  .price-list {
+    list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px; flex: 1;
+    font-size: 13px; color: var(--text-1);
+  }
+  .price-list li { position: relative; padding-left: 20px; }
+  .price-list li::before {
+    content: "\2713"; color: var(--emerald); font-family: var(--mono); font-weight: 700;
+    position: absolute; left: 0; top: 0;
+  }
+  .price-card .btn { width: 100%; justify-content: center; margin-top: 6px; }
+  .billing-toggle-wrap {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .billing-toggle {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    border: 1px solid var(--border-hi); background: rgba(13, 17, 25, 0.85);
+  }
+  .billing-toggle button {
+    border: 0; background: transparent; color: var(--text-2); cursor: pointer;
+    font-family: var(--mono); font-size: 12px; padding: 6px 14px; border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .billing-toggle button.active {
+    background: var(--magenta-soft); color: var(--text-0); box-shadow: 0 0 0 1px rgba(244, 63, 142, 0.45) inset;
+  }
+  .studio-seats-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    padding: 8px 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: rgba(9, 12, 18, 0.7);
+  }
+  .studio-seats-row input {
+    width: 68px; background: rgba(13, 17, 25, 0.95); color: var(--text-0);
+    border: 1px solid var(--border-hi); border-radius: 6px; padding: 4px 8px;
+    font-family: var(--mono); font-size: 13px; text-align: right;
+  }
+  .checkout-status {
+    margin: 14px 0 0; min-height: 20px; font-family: var(--mono); font-size: 12.5px; color: var(--text-2);
+  }
+  .checkout-status.error { color: #fca5a5; }
+  .license-guarantees {
+    margin-top: 18px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  .guarantee-box {
+    background: rgba(13, 17, 25, 0.82);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 12.8px; color: var(--text-2);
+  }
+  .guarantee-box strong {
+    display: block; color: var(--text-0); font-family: var(--mono); font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
+  }
+
+  /* Footer */
   footer {
-    padding: 36px 0 48px; color: var(--text-2); font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: #06080c;
+    padding: 34px 0;
   }
   .footer-inner {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px;
-    align-items: center;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .footer-mono { font-family: var(--mono); font-size: 11.5px; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-mono { font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+  .footer-mono a:hover { color: var(--text-0); text-decoration: underline; }
 
-  @media (max-width: 980px) {
-    .hero-grid, .two-col, .evidence-split { grid-template-columns: 1fr; }
-    .cards-4, .bench-summary { grid-template-columns: repeat(2, 1fr); }
-    nav ul { display: none; }
+  @media (max-width: 1040px) {
+    .hero-grid, .two-col { grid-template-columns: 1fr; }
+    .cards-4, .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bench-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modality-grid, .license-guarantees { grid-template-columns: 1fr; }
   }
-  @media (max-width: 600px) {
-    .cards-4, .bench-summary, .spec-strip, .layer-controls { grid-template-columns: 1fr; }
-    .arch-row { grid-template-columns: 1fr; gap: 4px; }
-    .layer-toggle { border-right: none; border-bottom: 1px solid var(--border); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .evidence-split, .cards-4, .pricing-grid, .spec-strip, .layer-controls { grid-template-columns: 1fr; }
+    .arch-row { grid-template-columns: 36px 1fr; }
+    .arch-val { grid-column: 1 / -1; }
+    .bench-search { width: 100%; }
   }
 </style>
 </head>
 <body class="grid-bg">
-<a href="#main" class="skip-link">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="telemetry-bar" role="region" aria-label="Measured system telemetry">
+<div class="telemetry-bar" role="region" aria-label="Measured build telemetry">
   <div class="telemetry-inner">
     <div class="telemetry-group">
-      <span><span class="dot" aria-hidden="true"></span>LOCAL-FIRST VAULT: <span class="mono-val">SQLITE + CHACHA20-POLY1305</span></span>
-      <span>MODALITIES: <span class="mono-val">3D GLB &bull; 2D PNG &bull; PCM WAV</span></span>
+      <span><span class="dot" aria-hidden="true"></span>ENGINE: <span class="mono-val">RUST CORE v2</span></span>
+      <span>VAULT: <span class="mono-val">SQLITE + CHACHA20-POLY1305</span></span>
+      <span>SIGNING: <span class="mono-val">ED25519</span></span>
     </div>
     <div class="telemetry-group">
-      <span>3D RMSE: <span class="mono-mag">0.000348</span></span>
-      <span>2D PSNR: <span class="mono-amb">43.04 dB</span></span>
-      <span>AUDIO SNR: <span class="mono-cya">19.54 dB</span></span>
+      <span>3D RMSE: <span class="mono-mag">0.001641</span></span>
+      <span>2D PSNR: <span class="mono-amb">40.94 dB</span></span>
+      <span>AUDIO SNR: <span class="mono-cya">18.48 dB</span></span>
       <span>NEG CONTROLS: <span class="mono-val">0 FP</span></span>
     </div>
   </div>
@@ -457,22 +663,55 @@
 
 <header>
   <div class="container nav-inner">
-    <a href="#" class="brand">
-      <span class="brand-mark" aria-hidden="true">AD</span>
-      <span>AssetDNA</span>
+    <a href="#" class="brand" aria-label="AssetHelix Home">
+      <svg class="brand-svg" viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="nav-hex" x1="17" y1="10" x2="111" y2="118" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f43f8e"/>
+            <stop offset="50%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="nav-mag" x1="44" y1="30" x2="84" y2="98" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff5ca8"/>
+            <stop offset="100%" stop-color="#db2777"/>
+          </linearGradient>
+          <linearGradient id="nav-cya" x1="84" y1="30" x2="44" y2="98" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+          <linearGradient id="nav-rung" x1="44" y1="0" x2="84" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f43f8e"/>
+            <stop offset="50%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <polygon points="64,10 111,37 111,91 64,118 17,91 17,37" fill="#0b0f18" stroke="url(#nav-hex)" stroke-width="5.5" stroke-linejoin="round"/>
+        <g stroke="url(#nav-rung)" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
+          <line x1="47" y1="39" x2="81" y2="39"/>
+          <line x1="52" y1="50" x2="76" y2="50"/>
+          <line x1="52" y1="78" x2="76" y2="78"/>
+          <line x1="47" y1="89" x2="81" y2="89"/>
+        </g>
+        <path d="M 45 30 C 45 48, 83 51, 83 64 C 83 77, 45 80, 45 98" fill="none" stroke="url(#nav-mag)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 83 30 C 83 48, 45 51, 45 64 C 45 77, 83 80, 83 98" fill="none" stroke="url(#nav-cya)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="64" cy="64" r="6" fill="#0b0f18" stroke="#f8fafc" stroke-width="2.4"/>
+        <circle cx="64" cy="64" r="2.2" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-word">Asset<span>Helix</span></span>
       <span class="brand-sub">Forensic Studio</span>
     </a>
     <nav aria-label="Primary">
       <ul>
         <li><a href="#evidence">Evidence Layers</a></li>
-        <li><a href="#benchmarks">Adversarial Benchmarks</a></li>
+        <li><a href="#benchmarks">Adversarial Suite</a></li>
         <li><a href="#architecture">Local-First Stack</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#quickstart">CLI Quickstart</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
       <a href="#benchmarks" class="btn btn-ghost">Measured Results</a>
-      <a href="https://github.com/mtdewwolf/assetdna-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download CLI</a>
+      <a href="https://github.com/mtdewwolf/assethelix-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download CLI</a>
     </div>
   </div>
 </header>
@@ -481,56 +720,86 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Developer Preview v0.1 &bull; Rust Core &bull; 3D GLB &bull; 2D Images &bull; Audio</span>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>CLI v2 &bull; Studio Desktop Early Access &bull; 3D GLB &bull; 2D Images &bull; Audio</span>
         <h1>Forensic provenance for <span class="accent">3D, 2D &amp; audio assets</span>, built like an instrument.</h1>
         <p class="hero-lead">
-          AssetDNA is a local-first protection, intrinsic fingerprinting, and forensic verification platform for 3D meshes,
+          AssetHelix is a local-first protection, intrinsic fingerprinting, and forensic verification platform for 3D meshes,
           standalone 2D images, and standalone audio. Embed keyed watermarks into non-destructive derivative exports, sign
           Ed25519 provenance manifests, and inspect measured evidence without uploading source media to a cloud.
         </p>
         <div class="hero-cta">
-          <a href="https://github.com/mtdewwolf/assetdna-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download CLI Binaries</a>
+          <a href="https://github.com/mtdewwolf/assethelix-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download CLI Binaries</a>
           <a href="#quickstart" class="btn btn-ghost">CLI Quickstart</a>
           <a href="#benchmarks" class="btn btn-ghost">39 Adversarial Cases</a>
         </div>
         <div class="spec-strip">
           <div class="spec-item">
-            <span class="spec-label">Source Safety</span>
-            <span class="spec-value">Non-Destructive</span>
+            <span class="spec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="9" height="11" rx="2"/><rect x="12" y="9" width="9" height="11" rx="2"/><path d="M15 4h3a2 2 0 0 1 2 2v1"/></svg>
+            </span>
+            <div>
+              <span class="spec-label">Source Safety</span>
+              <span class="spec-value">Non-Destructive</span>
+            </div>
           </div>
           <div class="spec-item">
-            <span class="spec-label">Key Isolation</span>
-            <span class="spec-value">Sign &ne; Watermark</span>
+            <span class="spec-icon" aria-hidden="true" style="color:var(--magenta)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div>
+              <span class="spec-label">Key Isolation</span>
+              <span class="spec-value">Sign &ne; Watermark</span>
+            </div>
           </div>
           <div class="spec-item">
-            <span class="spec-label">Audit Trail</span>
-            <span class="spec-value">SHA-256 Chain</span>
+            <span class="spec-icon" aria-hidden="true" style="color:var(--emerald)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L4.5 5.8v5.7c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V5.8L12 2.5z"/><polyline points="8.5 12.2 10.8 14.5 15.8 9.5"/></svg>
+            </span>
+            <div>
+              <span class="spec-label">Audit Trail</span>
+              <span class="spec-value">SHA-256 Chain</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="instrument-panel" aria-label="Interactive 3D procedural torus forensic visualizer">
+      <div class="instrument-panel" aria-label="Interactive multi-media forensic visualizer">
         <div class="panel-header">
-          <div class="panel-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span>VIEWPORT // PROCEDURAL TORUS (1,617 VERTS, STANDARD PROFILE)</span>
-          <span id="fpsReadout">DRAG TO ORBIT</span>
+          <div class="panel-left">
+            <div class="panel-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span id="viewportTitle">VIEWPORT // 3D TORUS (1,617 VERTS)</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Select media modality">
+            <button class="mode-tab" role="tab" aria-selected="true" data-mode="3d" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2.5 20.5 7.25 20.5 16.75 12 21.5 3.5 16.75 3.5 7.25"/><polyline points="3.5 7.25 12 12 20.5 7.25"/><line x1="12" y1="12" x2="12" y2="21.5"/></svg>
+              3D GLB
+            </button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="2d" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+              2D DCT
+            </button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="audio" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>
+              AUDIO STFT
+            </button>
+          </div>
         </div>
         <div class="canvas-wrap">
-          <canvas id="torusCanvas" width="640" height="370" aria-label="Interactive 3D wireframe torus with selectable forensic evidence layers"></canvas>
+          <canvas id="forensicCanvas" width="640" height="356" aria-label="Interactive multi-media forensic signal visualizer"></canvas>
           <div class="hud-overlay">
             <div class="hud-top">
               <div class="hud-chip" id="hudPrimary">
                 ACTIVE: <strong>L2 geom-radial-qim-v1</strong> (64 radial shells)
               </div>
               <div class="hud-chip">
-                ID: <strong style="color:var(--magenta)">ADNA-7F3A-9C21-4E08</strong>
+                ID: <strong style="color:var(--magenta)">AHLX-7F3A-9C21-4E08</strong>
               </div>
             </div>
             <div class="hud-bottom">
               <div class="hud-chip" id="hudMetric">
-                RMSE: <strong>0.000348</strong> &bull; MAX: <strong>0.000600</strong>
+                RMSE: <strong>0.001641</strong> &bull; MAX: <strong>0.004679</strong>
               </div>
-              <div class="hud-chip">
+              <div class="hud-chip" id="hudValidator">
                 GLTF_VALIDATOR: <strong style="color:var(--emerald)">0 ERR / 0 WARN</strong>
               </div>
             </div>
@@ -539,18 +808,18 @@
         <div class="layer-controls" role="group" aria-label="Toggle forensic layers">
           <button class="layer-toggle" data-layer="l1" aria-pressed="true" type="button">
             <span class="layer-code" style="color:var(--emerald)">L1 METADATA</span>
-            <span class="layer-sub">extras.assetdna</span>
+            <span class="layer-sub">extras / tEXt / RIFF</span>
           </button>
           <button class="layer-toggle" data-layer="l2" aria-pressed="true" type="button">
             <span class="layer-code" style="color:var(--magenta)">L2 GEOM QIM</span>
             <span class="layer-sub">Experimental &bull; 64-bit</span>
           </button>
           <button class="layer-toggle" data-layer="l3" aria-pressed="false" type="button">
-            <span class="layer-code" style="color:var(--amber)">L3 TEX DCT</span>
-            <span class="layer-sub">Experimental &bull; 43.04 dB</span>
+            <span class="layer-code" style="color:var(--amber)">L3/L4 DCT &amp; STFT</span>
+            <span class="layer-sub">Experimental &bull; QIM</span>
           </button>
           <button class="layer-toggle" data-layer="l7" aria-pressed="true" type="button">
-            <span class="layer-code" style="color:var(--cyan)">L7 GEOM FP</span>
+            <span class="layer-code" style="color:var(--cyan)">L7 FINGERPRINT</span>
             <span class="layer-sub">Intrinsic Similarity</span>
           </button>
         </div>
@@ -558,6 +827,43 @@
     </div>
   </section>
 
+  <!-- 3-Modality Coverage Strip -->
+  <div class="modality-strip" aria-label="Supported media modalities">
+    <div class="container modality-grid">
+      <div class="modality-card">
+        <div class="icon-box mag" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.25 20.5 16.75 12 21.5 3.5 16.75 3.5 7.25"/><polyline points="3.5 7.25 12 12 20.5 7.25"/><line x1="12" y1="12" x2="12" y2="21.5"/></svg>
+        </div>
+        <div>
+          <h3>3D Meshes (GLB / glTF 2.0)</h3>
+          <p>Radial shell QIM geometry watermarking, embedded base-color texture DCT-II, and rigid/scale-invariant <code>geom-fp-v1</code> descriptors.</p>
+          <span class="modality-meta">gltf_validator: 0 errors, 0 warnings</span>
+        </div>
+      </div>
+      <div class="modality-card">
+        <div class="icon-box amb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+        </div>
+        <div>
+          <h3>2D Images (PNG, JPEG, WebP)</h3>
+          <p>Hardened bomb-safe image loader, lossless PNG derivative exports with <code>tEXt</code> provenance, 8&times;8 YCbCr DCT-II QIM, and <code>img-fp-v1</code>.</p>
+          <span class="modality-meta">Measured standard PSNR: 40.94 dB (MAE 1.75) &bull; 9/9 suite pass</span>
+        </div>
+      </div>
+      <div class="modality-card">
+        <div class="icon-box cya" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="10" x2="3" y2="14"/><line x1="6.5" y1="7" x2="6.5" y2="17"/><line x1="10" y1="4" x2="10" y2="20"/><line x1="13.5" y1="8" x2="13.5" y2="16"/><line x1="17" y1="5.5" x2="17" y2="18.5"/><line x1="20.5" y1="9.5" x2="20.5" y2="14.5"/></svg>
+        </div>
+        <div>
+          <h3>Audio (WAV, FLAC, MP3, OGG)</h3>
+          <p>Pure-Rust decoder via <code>symphonia</code> &amp; <code>hound</code>, uncompressed 16-bit PCM WAV export with RIFF <code>AHLX</code>, 64-band STFT QIM, and <code>audio-fp-v1</code>.</p>
+          <span class="modality-meta">Measured standard SNR: 18.48 dB &bull; 9/9 suite pass</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence Layers -->
   <section id="evidence">
     <div class="container">
       <div class="section-head">
@@ -565,7 +871,7 @@
           <span class="section-kicker">Forensic Separation of Evidence</span>
           <h2>Four layered signals. Two strictly distinct evidence classes.</h2>
           <p class="section-desc">
-            AssetDNA never conflates cryptographic watermark recovery with geometric similarity scoring, and never labels
+            AssetHelix never conflates cryptographic watermark recovery with geometric or perceptual similarity scoring, and never labels
             an asset as &ldquo;stolen&rdquo; or claims automatic court admissibility.
           </p>
         </div>
@@ -573,7 +879,10 @@
 
       <div class="evidence-split">
         <div class="evidence-banner wm">
-          <h3><span class="badge badge-exp">Class A</span> Keyed Watermark Recovery (3D, 2D &amp; Audio)</h3>
+          <div class="evidence-banner-head">
+            <span class="badge badge-exp">Class A</span>
+            <h3>Keyed Watermark Recovery (3D, 2D &amp; Audio)</h3>
+          </div>
           <p>
             Requires the vault&rsquo;s secret watermarking key (strictly separated from Ed25519 signing keys). Recovers an
             authenticated 64-bit payload (32-bit token + 32-bit HMAC-SHA-256) via <code>geom-radial-qim-v1</code> (3D),
@@ -582,7 +891,10 @@
           </p>
         </div>
         <div class="evidence-banner fp">
-          <h3><span class="badge badge-core">Class B</span> Intrinsic Fingerprints (L7: 3D, 2D &amp; Audio)</h3>
+          <div class="evidence-banner-head">
+            <span class="badge badge-core">Class B</span>
+            <h3>Intrinsic Fingerprints (L7: 3D, 2D &amp; Audio)</h3>
+          </div>
           <p>
             Keyless, non-destructive content descriptors computed directly from geometry (<code>geom-fp-v1</code>),
             pixels (<code>img-fp-v1</code>), or PCM audio (<code>audio-fp-v1</code>). Reported strictly as similarity scores
@@ -598,16 +910,19 @@
               <span class="td-mono" style="color:var(--text-2)">LAYER 1</span>
               <span class="badge badge-meta">Metadata</span>
             </div>
-            <h3>Multi-Media Metadata</h3>
-            <span class="algo-id">glTF extras &bull; PNG tEXt &bull; RIFF ADNA</span>
-            <p style="margin-top:10px">
-              Non-destructive provenance envelopes across GLB/glTF 2.0 (<code>asset.extras.assetdna</code>),
-              lossless PNG (<code>tEXt</code>), and uncompressed 16-bit PCM WAV (RIFF <code>ADNA</code>) with
-              <code>ADNA-XXXX-XXXX-XXXX</code> IDs and Ed25519 manifests.
+            <div class="card-title-row">
+              <svg style="color:var(--emerald)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="12" x2="14" y2="12"/><line x1="8" y1="15.5" x2="11.5" y2="15.5"/></svg>
+              <h3>Multi-Media Metadata</h3>
+            </div>
+            <span class="algo-id">glTF extras &bull; PNG tEXt &bull; RIFF AHLX</span>
+            <p>
+              Non-destructive provenance envelopes across GLB/glTF 2.0 (<code>asset.extras.assethelix</code>),
+              lossless PNG (<code>tEXt</code>), and uncompressed 16-bit PCM WAV (RIFF <code>AHLX</code>) with
+              <code>AHLX-XXXX-XXXX-XXXX</code> IDs and Ed25519 manifests.
             </p>
           </div>
           <div class="metric-box">
-            <strong>Hardened I/O:</strong> <code>gltf_validator</code> 0 err/warn; PNG/JPEG/WebP bomb limits; pure-Rust WAV/FLAC/MP3/OGG via <code>symphonia</code> &amp; <code>hound</code>.
+            <strong>Hardened I/O:</strong> <code>gltf_validator</code> 0 err/warn; PNG/JPEG/WebP bomb limits; pure-Rust audio via <code>symphonia</code> &amp; <code>hound</code>.
           </div>
         </article>
 
@@ -617,16 +932,19 @@
               <span class="td-mono" style="color:var(--text-2)">LAYER 2</span>
               <span class="badge badge-exp">Experimental</span>
             </div>
-            <h3>3D Radial Shell QIM</h3>
+            <div class="card-title-row">
+              <svg style="color:var(--magenta)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9" stroke-opacity="0.55"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+              <h3>3D Radial Shell QIM</h3>
+            </div>
             <span class="algo-id">geom-radial-qim-v1</span>
-            <p style="margin-top:10px">
+            <p>
               64 radial quantile shells embedding a 64-bit payload (32-bit token + 32-bit HMAC-SHA-256) with closed-loop
               <code>f32</code> verification on GLB exports.
             </p>
           </div>
           <div class="metric-box">
             <strong>Measured single run (1,617-vert torus, standard):</strong><br>
-            RMSE <code>0.000348</code> &bull; Max disp. <code>0.000600</code>
+            RMSE <code>0.001641</code> &bull; Max disp. <code>0.004679</code>
           </div>
         </article>
 
@@ -636,16 +954,19 @@
               <span class="td-mono" style="color:var(--text-2)">LAYER 3 &amp; 4</span>
               <span class="badge badge-exp">Experimental</span>
             </div>
-            <h3>2D Image &amp; Audio QIM</h3>
+            <div class="card-title-row">
+              <svg style="color:var(--amber)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+              <h3>2D Image &amp; Audio QIM</h3>
+            </div>
             <span class="algo-id">tex-dct-qim-v1 &bull; audio-stft-qim-v1</span>
-            <p style="margin-top:10px">
+            <p>
               8&times;8 YCbCr DCT-II for standalone PNG/JPEG/WebP &amp; GLB textures, plus 64-band differential STFT
               (800&ndash;4640 Hz, 4096-pt FFT) for WAV/FLAC/MP3/OGG exported as uncompressed 16-bit PCM WAV.
             </p>
           </div>
           <div class="metric-box">
             <strong>Measured single run (standard):</strong><br>
-            2D: PSNR <code>43.04 dB</code> (MAE <code>1.35</code>) &bull; Audio: SNR <code>19.54 dB</code>
+            2D: PSNR <code>40.94 dB</code> (MAE <code>1.75</code>) &bull; Audio: SNR <code>18.48 dB</code>
           </div>
         </article>
 
@@ -655,22 +976,26 @@
               <span class="td-mono" style="color:var(--text-2)">LAYER 7</span>
               <span class="badge badge-core">Fingerprints</span>
             </div>
-            <h3>Intrinsic Multi-Media Fingerprints</h3>
+            <div class="card-title-row">
+              <svg style="color:var(--cyan)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-8.2 5.3"/><path d="M20.2 8.3A9 9 0 0 0 12 3"/><path d="M6.5 11.5a5.5 5.5 0 0 1 11 0v2.5a6.5 6.5 0 0 1-1.2 3.8"/><path d="M9.5 11.5a2.5 2.5 0 0 1 5 0v3.5a8 8 0 0 1-1.4 4.5"/></svg>
+              <h3>Intrinsic Fingerprints</h3>
+            </div>
             <span class="algo-id">geom-fp-v1 &bull; img-fp-v1 &bull; audio-fp-v1</span>
-            <p style="margin-top:10px">
+            <p>
               Invariant shape descriptors (3D), 64-bit 2D DCT pHash + color/Sobel/alpha histograms (2D), and 32-bin
               log-frequency + spectral-flux + 64-bit band-delta signatures (Audio).
             </p>
           </div>
           <div class="metric-box">
             <strong>Under watermark known limits:</strong><br>
-            3D: <code>0.8994&ndash;0.9998</code> &bull; 2D: <code>0.9848&ndash;0.9860</code> &bull; Audio (all pass): <code>0.9595&ndash;0.9857</code>
+            3D: <code>0.8993&ndash;0.9999</code> &bull; 2D (all pass): <code>0.77&ndash;0.99</code> &bull; Audio (all pass): <code>0.96&ndash;0.99</code>
           </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- Measured Adversarial Suite -->
   <section id="benchmarks">
     <div class="container">
       <div class="section-head">
@@ -692,30 +1017,39 @@
           <span class="lbl">Total Across 3 Fixtures (16 3D + 5 Cond. Tex + 9 Image + 9 Audio)</span>
         </div>
         <div class="sum-tile">
-          <span class="num" style="color:var(--emerald)">32 PASS</span>
-          <span class="lbl">24 Attack Survivals + 8 Negative Controls</span>
+          <span class="num" style="color:var(--emerald)">37 PASS</span>
+          <span class="lbl">29 Attack Survivals + 8 Negative Controls</span>
         </div>
         <div class="sum-tile">
           <span class="num" style="color:var(--cyan)">0 FP</span>
           <span class="lbl">False Positives Across All Negative Controls</span>
         </div>
         <div class="sum-tile">
-          <span class="num" style="color:var(--rose)">7 FAIL</span>
-          <span class="lbl">Documented Known Limits (5 3D + 2 Image)</span>
+          <span class="num" style="color:var(--rose)">2 FAIL</span>
+          <span class="lbl">Documented Known Limits (3D Heavy Stress)</span>
         </div>
+      </div>
+
+      <div class="ratio-bar" role="img" aria-label="29 attack survivals, 8 negative controls passed, 2 documented known limits">
+        <div class="ratio-pass" style="width:74.36%" title="29 Attack Survivals (PASS)"></div>
+        <div class="ratio-ctrl" style="width:20.51%" title="8 Negative Controls (0 FP)"></div>
+        <div class="ratio-fail" style="width:5.13%" title="2 Known Limits (FAIL)"></div>
       </div>
 
       <div class="bench-toolbar">
         <div class="filter-group" role="tablist" aria-label="Filter adversarial cases">
           <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all" type="button">All Cases (39)</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-filter="geom-pass" type="button">3D Geom PASS (8)</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-filter="geom-fail" type="button">Known Limits (7)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="geom-pass" type="button">3D Geom PASS (11)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="geom-fail" type="button">Known Limits (2)</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-filter="tex" type="button">GLB Tex (5)</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-filter="img" type="button">2D Image (9)</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-filter="audio" type="button">Audio (9)</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-filter="controls" type="button">Neg Controls (8)</button>
         </div>
-        <span class="td-mono" style="color:var(--text-2)" id="rowCount">Showing 39 of 39 cases</span>
+        <div class="bench-right">
+          <input class="bench-search" id="benchSearch" type="search" placeholder="Filter transform..." aria-label="Filter adversarial transforms by keyword">
+          <span class="td-mono" style="color:var(--text-2)" id="rowCount">Showing 39 of 39 cases</span>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -734,34 +1068,40 @@
 
       <div class="integrity-note">
         <strong>Forensic Integrity Statement:</strong> No watermark is unremovable. When heavy destructive transforms
-        defeat <code>geom-radial-qim-v1</code> (10-bit quantization, 0.25% vertex noise, 1.35&times; non-uniform scaling,
-        Laplacian smoothing, 65% partial geometry crop) or <code>tex-dct-qim-v1</code> (JPEG Q50, 75% bilinear downscale),
-        AssetDNA reports watermark recovery as <strong>FAIL</strong> and surfaces Layer 7 intrinsic similarity
-        (<code>geom-fp-v1</code> <code>0.8994&ndash;0.9998</code> vs <code>0.8390</code> unrelated; <code>img-fp-v1</code>
-        <code>0.9848&ndash;0.9860</code>) strictly as a separate, non-conclusive evidence class.
+        defeat <code>geom-radial-qim-v1</code> (0.25% vertex noise along thin principal axes, 65% partial geometry crop),
+        AssetHelix reports watermark recovery as <strong>FAIL</strong> and surfaces Layer 7 intrinsic similarity
+        (<code>geom-fp-v1</code> <code>0.8993&ndash;0.9999</code> vs <code>0.8390</code> unrelated) strictly as a
+        separate, non-conclusive evidence class.
       </div>
     </div>
   </section>
 
+  <!-- Architecture & CLI Quickstart -->
   <section id="architecture">
     <div class="container two-col">
       <div>
         <span class="section-kicker">Local-First Architecture</span>
         <h2>Zero cloud lock-in. Audited cryptographic primitives.</h2>
         <p class="section-desc" style="margin-bottom:22px">
-          Your unreleased characters, environments, and keys never leave your workstation or studio network.
+          Your unreleased characters, environments, textures, audio stems, and keys never leave your workstation or studio network.
           All core processing is compiled in Rust with strict separation between signing and watermarking keys.
         </p>
         <div class="arch-list">
           <div class="arch-row">
+            <div class="icon-box mag" style="width:36px;height:36px" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="16" rx="3"/><polyline points="7 9.5 10.5 12 7 14.5"/><line x1="12.5" y1="14.5" x2="17" y2="14.5"/></svg>
+            </div>
             <span class="arch-key">Rust Workspace</span>
             <span class="arch-val">
-              <code>assetdna-crypto</code>, <code>assetdna-formats</code>, <code>assetdna-fingerprint</code>,
-              <code>assetdna-watermark</code>, <code>assetdna-registry</code>, <code>assetdna-forensics</code>,
-              <code>assetdna-cli</code>
+              <code>assethelix-crypto</code>, <code>assethelix-formats</code>, <code>assethelix-fingerprint</code>,
+              <code>assethelix-watermark</code>, <code>assethelix-registry</code>, <code>assethelix-forensics</code>,
+              <code>assethelix-cli</code>
             </span>
           </div>
           <div class="arch-row">
+            <div class="icon-box cya" style="width:36px;height:36px" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+            </div>
             <span class="arch-key">Local SQLite Vault</span>
             <span class="arch-val">
               Bundled <code>rusqlite</code> registry, keys encrypted at rest with <code>ChaCha20-Poly1305</code>,
@@ -769,6 +1109,9 @@
             </span>
           </div>
           <div class="arch-row">
+            <div class="icon-box eme" style="width:36px;height:36px" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5L4.5 5.8v5.7c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V5.8L12 2.5z"/><polyline points="8.5 12.2 10.8 14.5 15.8 9.5"/></svg>
+            </div>
             <span class="arch-key">Cryptography</span>
             <span class="arch-val">
               Standard audited crates only: <code>sha2</code>, <code>hmac</code>, <code>ed25519-dalek</code>,
@@ -776,10 +1119,13 @@
             </span>
           </div>
           <div class="arch-row">
-            <span class="arch-key">Desktop &amp; API</span>
+            <div class="icon-box amb" style="width:36px;height:36px" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z"/><polyline points="14 2.5 14 8.5 20 8.5"/><rect x="8" y="12.5" width="8" height="5" rx="1"/></svg>
+            </div>
+            <span class="arch-key">Studio &amp; Reports</span>
             <span class="arch-val">
-              <code>Tauri v2</code> + React Studio with unified <code>AssetPreview</code> (Three.js 3D viewer, 2D original/protected
-              inspector, and Audio waveform playback inspector) paired with a local <code>Bun</code> + <code>Hono</code> API.
+              <code>Tauri v2</code> + React Studio with unified <code>AssetPreview</code> (Three.js 3D viewer, 2D inspector,
+              Audio waveform playback) paired with local <code>Bun</code> + <code>Hono</code> API and JSON/PDF 1.4 evidence reports.
             </span>
           </div>
         </div>
@@ -790,30 +1136,139 @@
         <h2 style="margin-bottom:14px">Non-destructive workflow in 4 commands.</h2>
         <div class="terminal">
           <div class="term-bar">
-            <span>bash &mdash; assetdna-cli</span>
+            <span>bash &mdash; assethelix-cli</span>
             <button class="copy-btn" id="copyCliBtn" type="button">Copy commands</button>
           </div>
           <pre id="cliSnippet"><span class="c-dim"># 1. Initialize local encrypted vault &amp; generate multi-media fixtures</span>
-<span class="c-cmd">assetdna init</span> <span class="c-flag">--vault</span> ./studio-vault
-<span class="c-cmd">assetdna generate-fixture</span> <span class="c-flag">--kind</span> torus <span class="c-flag">--output</span> ./hero_torus.glb
-<span class="c-cmd">assetdna generate-fixture</span> <span class="c-flag">--kind</span> pattern-png <span class="c-flag">--output</span> ./pattern.png
-<span class="c-cmd">assetdna generate-fixture</span> <span class="c-flag">--kind</span> synth-wav <span class="c-flag">--output</span> ./synth.wav
+<span class="c-cmd">assethelix init</span> <span class="c-flag">--vault</span> ./studio-vault
+<span class="c-cmd">assethelix generate-fixture</span> <span class="c-flag">--kind</span> torus <span class="c-flag">--output</span> ./hero_torus.glb
+<span class="c-cmd">assethelix generate-fixture</span> <span class="c-flag">--kind</span> pattern-png <span class="c-flag">--output</span> ./pattern.png
+<span class="c-cmd">assethelix generate-fixture</span> <span class="c-flag">--kind</span> synth-wav <span class="c-flag">--output</span> ./synth.wav
 
 <span class="c-dim"># 2. Register source asset (GLB, PNG/JPEG/WebP, or WAV/FLAC/MP3/OGG)</span>
-<span class="c-cmd">ADNA_ID=$(assetdna register ./hero_torus.glb --vault ./studio-vault --json | python3 -c "import sys,json; print(json.load(sys.stdin)['asset']['display_id'])")</span>
-<span class="c-ok"># Sample output: ADNA-7F3A-9C21-4E08</span>
+<span class="c-cmd">AHLX_ID=$(assethelix register ./hero_torus.glb --vault ./studio-vault --json | python3 -c "import sys,json; print(json.load(sys.stdin)['asset']['display_id'])")</span>
+<span class="c-ok"># Sample output: AHLX-7F3A-9C21-4E08</span>
 
 <span class="c-dim"># 3. Export non-destructive protected derivative (GLB, PNG, or uncompressed 16-bit WAV)</span>
-<span class="c-cmd">assetdna protect</span> "$ADNA_ID" <span class="c-flag">--output</span> ./hero_torus_protected.glb <span class="c-flag">--profile</span> standard <span class="c-flag">--vault</span> ./studio-vault
+<span class="c-cmd">assethelix protect</span> "$AHLX_ID" <span class="c-flag">--output</span> ./hero_torus_protected.glb <span class="c-flag">--profile</span> standard <span class="c-flag">--vault</span> ./studio-vault
 
 <span class="c-dim"># 4. Verify watermark recovery &amp; compare intrinsic fingerprint separately</span>
-<span class="c-cmd">assetdna verify</span> ./hero_torus_protected.glb <span class="c-flag">--vault</span> ./studio-vault
+<span class="c-cmd">assethelix verify</span> ./hero_torus_protected.glb <span class="c-flag">--vault</span> ./studio-vault
 <span class="c-ok"># Sample output: Watermark (L2): true (MAC verified: true) | Matched asset: hero_torus</span>
-<span class="c-cmd">assetdna compare</span> ./hero_torus.glb ./hero_torus_protected.glb <span class="c-flag">--vault</span> ./studio-vault
+<span class="c-cmd">assethelix compare</span> ./hero_torus.glb ./hero_torus_protected.glb <span class="c-flag">--vault</span> ./studio-vault
 <span class="c-mag"># Sample output: Fingerprint similarity (geom-fp-v1): 0.9999 (distinct from watermark)</span></pre>
         </div>
         <div class="metric-box" style="margin-top:14px">
-          <strong>Install prebuilt CLI:</strong> Download verified Linux, macOS, or Windows binaries + SHA-256 checksums from <a href="https://github.com/mtdewwolf/assetdna-releases/releases" target="_blank" rel="noopener noreferrer" style="color:var(--magenta);text-decoration:underline">AssetDNA Releases</a>, extract <code>assetdna</code> onto your <code>PATH</code>, and run the 4 commands above.
+          <strong>Install prebuilt CLI:</strong> Download verified Linux, macOS, or Windows binaries + SHA-256 checksums from
+          <a href="https://github.com/mtdewwolf/assethelix-releases/releases" target="_blank" rel="noopener noreferrer" style="color:var(--magenta);text-decoration:underline">AssetHelix Releases</a>,
+          extract <code>assethelix</code> onto your <code>PATH</code>, and run the 4 commands above.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Offline Licensing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Pricing &amp; Offline Licensing</span>
+        <h2>Built for air-gapped studios. Verification is free forever.</h2>
+        <p class="section-desc">
+          CLI binaries are free to evaluate today. Commercial licensing rolls out alongside signed desktop
+          installers and studio pipeline integrations using offline Ed25519-signed <code>assethelix.lic</code> entitlements&mdash;never
+          requiring source assets to leave your workstation.
+        </p>
+      </div>
+
+      <div class="billing-toggle-wrap" data-checkout-only hidden>
+        <div class="billing-toggle" role="group" aria-label="Billing interval">
+          <button type="button" data-billing-interval="month" class="active">Monthly</button>
+          <button type="button" data-billing-interval="year">Annual (save ~15%)</button>
+        </div>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--text-2)">Stripe Checkout &bull; Instant offline <code>assethelix.lic</code></span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="price-badge">Available Now</span>
+          <h3 class="price-name">Community</h3>
+          <div class="price-amount">$0 <span>/ forever</span></div>
+          <p class="price-desc">Universal verification for anyone, plus non-commercial CLI evaluation.</p>
+          <ul class="price-list">
+            <li>Always-free <code>verify</code>, <code>compare</code> &amp; manifest inspection</li>
+            <li>Full local CLI for personal &amp; academic evaluation</li>
+            <li>3D GLB, 2D PNG/JPEG/WebP &amp; Audio WAV/FLAC/MP3/OGG</li>
+            <li>Local SQLite Vault &amp; SHA-256 hash-chained audit log</li>
+          </ul>
+          <a href="https://github.com/mtdewwolf/assethelix-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Download CLI</a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-badge">Solo Commercial</span>
+          <h3 class="price-name">Indie / Pro</h3>
+          <div class="price-amount" id="indiePriceAmount">$19 <span>/ mo</span></div>
+          <p class="price-desc">Commercial desktop protection for solo 3D artists, illustrators, and audio creators.</p>
+          <ul class="price-list">
+            <li>Signed Tauri v2 AssetHelix Studio desktop app</li>
+            <li>Layer 1B AI training opt-outs (CAWG v1.1, TDMRep, C2PA export)</li>
+            <li>JSON &amp; multi-page PDF 1.4 forensic evidence reports</li>
+            <li>Blender add-on &amp; perpetual fallback licensing (Phase 2)</li>
+          </ul>
+          <a href="https://github.com/mtdewwolf/assethelix-releases/issues/new?template=founding-waitlist.yml" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-launch-only>Join Founding Waitlist</a>
+          <button type="button" class="btn btn-ghost" data-checkout-tier="indie" data-checkout-only hidden>Subscribe &mdash; Indie / Pro</button>
+        </article>
+
+        <article class="price-card featured">
+          <span class="price-badge">Studios &amp; Pipelines</span>
+          <h3 class="price-name">Studio</h3>
+          <div class="price-amount" id="studioPriceAmount">$59 <span>/ seat / mo</span></div>
+          <p class="price-desc">Automated provenance, leak tracing, and dataset auditing for game, VFX &amp; audio teams.</p>
+          <ul class="price-list">
+            <li>Everything in Indie / Pro + commercial org rights</li>
+            <li>Headless CI/CD &amp; batch CLI pipeline runners</li>
+            <li>Channel canaries (<code>--channel</code>) for outsourcer leak tracing</li>
+            <li><code>audit-dataset</code> corpus scanner &amp; Unreal/Unity/Godot plugins</li>
+          </ul>
+          <label class="studio-seats-row" for="studioSeatsInput" data-checkout-only hidden>
+            <span>Seats</span>
+            <input id="studioSeatsInput" type="number" min="1" max="500" value="3" />
+          </label>
+          <a href="https://github.com/mtdewwolf/assethelix-releases/issues/new?template=studio-pilot.yml" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-launch-only>Apply for Studio Pilot</a>
+          <button type="button" class="btn btn-primary" data-checkout-tier="studio" data-checkout-only hidden>Subscribe &mdash; Studio</button>
+        </article>
+
+        <article class="price-card">
+          <span class="price-badge">Air-Gapped &amp; Scale</span>
+          <h3 class="price-name">Enterprise</h3>
+          <div class="price-amount">Custom <span>/ annual</span></div>
+          <p class="price-desc">Site-wide offline deployment, HSM key custody, and optional fingerprint-only Watch.</p>
+          <ul class="price-list">
+            <li>Air-gapped site licenses (unlimited seats)</li>
+            <li>OS Keychain, PKCS#11 / HSM &amp; cloud KMS key custody</li>
+            <li>C2PA X.509 Trust List &amp; RFC 3161 timestamping</li>
+            <li>Optional AssetHelix Cloud &amp; Watch (fingerprints only, never masters)</li>
+          </ul>
+          <a href="https://github.com/mtdewwolf/assethelix-releases/issues/new?template=contact.yml" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-contact-cta>Contact Sales</a>
+        </article>
+      </div>
+      <p class="checkout-status" data-launch-only>
+        Paid licenses open with the signed AssetHelix Studio desktop release. Join the waitlist or apply for a free
+        Studio pilot and we&rsquo;ll follow up. Forms are GitHub issues&mdash;share only what you&rsquo;re comfortable making public.
+      </p>
+      <p id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></p>
+
+      <div class="license-guarantees">
+        <div class="guarantee-box">
+          <strong>Offline Ed25519 Entitlements</strong>
+          Verified locally via <code>assethelix license verify assethelix.lic</code> using audited <code>ed25519-dalek</code>&mdash;zero telemetry or phone-home required.
+        </div>
+        <div class="guarantee-box">
+          <strong>Never Paywalled Verification</strong>
+          <code>verify</code>, <code>compare</code>, and reading your own Vault audit logs remain ungated forever so third parties can always inspect evidence.
+        </div>
+        <div class="guarantee-box">
+          <strong>Perpetual Fallback Friendly</strong>
+          Annual commercial licenses support version-pinned perpetual fallback so studios never lose access to versions shipped during their term.
         </div>
       </div>
     </div>
@@ -822,30 +1277,40 @@
 
 <footer>
   <div class="container footer-inner">
-    <div class="footer-mono">
-      <strong>AssetDNA</strong> &mdash; Local-first 3D, 2D image, and audio asset protection, fingerprinting, and forensic verification.
+    <div class="footer-brand">
+      <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true">
+        <polygon points="64,10 111,37 111,91 64,118 17,91 17,37" fill="#0b0f18" stroke="url(#nav-hex)" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M 45 30 C 45 48, 83 51, 83 64 C 83 77, 45 80, 45 98" fill="none" stroke="url(#nav-mag)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M 83 30 C 83 48, 45 51, 45 64 C 45 77, 83 80, 83 98" fill="none" stroke="url(#nav-cya)" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="64" cy="64" r="6" fill="#0b0f18" stroke="#f8fafc" stroke-width="2.4"/>
+      </svg>
+      <div class="footer-mono">
+        <strong style="color:var(--text-0)">AssetHelix</strong> &mdash; Local-first 3D, 2D image, and audio asset protection, fingerprinting, and forensic verification.
+      </div>
     </div>
     <div class="footer-mono">
-      <a href="https://github.com/mtdewwolf/assetdna-releases/releases" target="_blank" rel="noopener noreferrer" style="color:var(--text-1)">Releases</a> &bull;
+      <a href="https://github.com/mtdewwolf/assethelix-releases/releases" target="_blank" rel="noopener noreferrer" style="color:var(--text-1)">Releases</a> &bull;
       <a href="#evidence" style="color:var(--text-1)">Evidence Layers</a> &bull;
       <a href="#benchmarks" style="color:var(--text-1)">Benchmarks</a> &bull;
+      <a href="#pricing" style="color:var(--text-1)">Pricing</a> &bull;
       <a href="#quickstart" style="color:var(--text-1)">CLI Quickstart</a> &bull;
-      &copy; 2026 AssetDNA &mdash; All Rights Reserved
+      &copy; 2026 AssetHelix &mdash; All Rights Reserved
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  // --- 1. Interactive 3D Wireframe Torus Canvas Visualizer ---
-  const canvas = document.getElementById('torusCanvas');
+  // --- 1. Interactive 3-Mode Multi-Media Forensic Instrument ---
+  const canvas = document.getElementById('forensicCanvas');
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let mode = '3d';
   const layers = { l1: true, l2: true, l3: false, l7: true };
   let rotX = 0.55, rotY = 0.35, dragging = false, lastX = 0, lastY = 0;
 
-  // Generate procedural torus geometry (matches 1,617-vertex scale visually at smooth frame rate)
+  // Procedural torus points (visual scale for 1,617-vertex fixture)
   const U = 44, V = 24, R = 1.15, r = 0.44;
   const pts = [];
   for (let i = 0; i < U; i++) {
@@ -868,7 +1333,7 @@
     const x2 = p.x * cy + z1 * sy;
     const z2 = -p.x * sy + z1 * cy;
     const fov = 3.8;
-    const scale = Math.min(w, h) * 0.42 * (fov / (fov + z2 + 2.1));
+    const scale = Math.min(w, h) * 0.43 * (fov / (fov + z2 + 2.1));
     return { x: w * 0.5 + x2 * scale, y: h * 0.5 + y1 * scale, z: z2 };
   }
 
@@ -882,13 +1347,21 @@
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  let tick = 0;
-  function render() {
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width, h = rect.height;
-    ctx.clearRect(0, 0, w, h);
+  function drawMetadataBrackets(w, h) {
+    if (!layers.l1) return;
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+    ctx.lineWidth = 1.4;
+    const pad = 44, len = 14;
+    [[pad, pad, 1, 1], [w - pad, pad, -1, 1], [pad, h - pad, 1, -1], [w - pad, h - pad, -1, -1]].forEach(([x, y, dx, dy]) => {
+      ctx.beginPath();
+      ctx.moveTo(x + dx * len, y);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x, y + dy * len);
+      ctx.stroke();
+    });
+  }
 
-    // Subtle radial reticle
+  function render3D(w, h, tick) {
     ctx.strokeStyle = 'rgba(255,255,255,0.045)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -896,16 +1369,14 @@
     ctx.stroke();
 
     const projected = pts.map(p => project(p, w, h));
-
-    // Base wireframe mesh
     ctx.lineWidth = 0.85;
     for (let i = 0; i < U; i++) {
       for (let j = 0; j < V; j++) {
         const a = projected[i * V + j];
         const b = projected[((i + 1) % U) * V + j];
         const c = projected[i * V + ((j + 1) % V)];
-        const depthAlpha = Math.max(0.1, Math.min(0.45, (1.4 - a.z) * 0.22));
-        ctx.strokeStyle = `rgba(180, 188, 203, ${depthAlpha.toFixed(2)})`;
+        const depthAlpha = Math.max(0.1, Math.min(0.46, (1.4 - a.z) * 0.22));
+        ctx.strokeStyle = `rgba(180, 195, 218, ${depthAlpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -914,20 +1385,18 @@
       }
     }
 
-    // L2: Radial quantile shell modulation highlights (magenta)
     if (layers.l2) {
       for (let k = 0; k < pts.length; k += 2) {
         const p = pts[k], q = projected[k];
         if ((p.shell + Math.floor(tick * 0.12)) % 8 === 0) {
-          ctx.fillStyle = q.z < 0.2 ? 'rgba(219, 39, 119, 0.92)' : 'rgba(219, 39, 119, 0.35)';
-          ctx.fillRect(q.x - 1.6, q.y - 1.6, 3.2, 3.2);
+          ctx.fillStyle = q.z < 0.2 ? 'rgba(244, 63, 142, 0.94)' : 'rgba(244, 63, 142, 0.35)';
+          ctx.fillRect(q.x - 1.7, q.y - 1.7, 3.4, 3.4);
         }
       }
     }
 
-    // L3: Texture 8x8 DCT-II grid overlay (amber)
     if (layers.l3) {
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.42)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
       ctx.lineWidth = 1;
       const gx = w * 0.68, gy = h * 0.22, gs = 72;
       ctx.strokeRect(gx, gy, gs, gs);
@@ -939,23 +1408,23 @@
         ctx.lineTo(gx + gs, gy + (gs / 8) * s);
         ctx.stroke();
       }
-      // Mid-frequency diagonal band
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.4)';
       for (let rIdx = 2; rIdx <= 5; rIdx++) {
         const cIdx = 7 - rIdx;
         ctx.fillRect(gx + cIdx * 9 + 1, gy + rIdx * 9 + 1, 7, 7);
       }
     }
 
-    // L7: Intrinsic geometric fingerprint principal axes & radial rings (cyan)
     if (layers.l7) {
       const o = project({ x: 0, y: 0, z: 0 }, w, h);
-      const axX = project({ x: 1.75, y: 0, z: 0 }, w, h);
-      const axY = project({ x: 0, y: 1.75, z: 0 }, w, h);
-      const axZ = project({ x: 0, y: 0, z: 1.25 }, w, h);
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.72)';
-      ctx.lineWidth = 1.3;
-      [axX, axY, axZ].forEach(ax => {
+      const axes = [
+        project({ x: 1.75, y: 0, z: 0 }, w, h),
+        project({ x: 0, y: 1.75, z: 0 }, w, h),
+        project({ x: 0, y: 0, z: 1.25 }, w, h),
+      ];
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.78)';
+      ctx.lineWidth = 1.4;
+      axes.forEach(ax => {
         ctx.beginPath();
         ctx.moveTo(o.x, o.y);
         ctx.lineTo(ax.x, ax.y);
@@ -966,20 +1435,120 @@
         ctx.fill();
       });
     }
+    drawMetadataBrackets(w, h);
+  }
 
-    // L1: Metadata envelope bracket (emerald)
-    if (layers.l1) {
-      ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
-      ctx.lineWidth = 1.2;
-      const pad = 42, len = 14;
-      [[pad, pad, 1, 1], [w - pad, pad, -1, 1], [pad, h - pad, 1, -1], [w - pad, h - pad, -1, -1]].forEach(([x, y, dx, dy]) => {
-        ctx.beginPath();
-        ctx.moveTo(x + dx * len, y);
-        ctx.lineTo(x, y);
-        ctx.lineTo(x, y + dy * len);
-        ctx.stroke();
-      });
+  function render2D(w, h, tick) {
+    const gridSize = Math.min(w * 0.44, h * 0.56);
+    const cell = gridSize / 8;
+    const ox = w * 0.5 - gridSize - 18;
+    const oy = h * 0.5 - gridSize * 0.5;
+
+    // Left panel: 8x8 YCbCr DCT-II Coefficient Matrix
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const diag = r + c;
+        const isMid = diag >= 4 && diag <= 8;
+        const wave = 0.5 + 0.5 * Math.sin(tick * 0.04 + r * 0.7 + c * 0.5);
+        if (r === 0 && c === 0) {
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.25)';
+        } else if (isMid && (layers.l3 || layers.l2)) {
+          ctx.fillStyle = `rgba(245, 158, 11, ${(0.22 + wave * 0.48).toFixed(2)})`;
+        } else {
+          ctx.fillStyle = `rgba(148, 163, 184, ${(0.05 + (1 - diag / 16) * 0.12).toFixed(2)})`;
+        }
+        ctx.fillRect(ox + c * cell + 1.5, oy + r * cell + 1.5, cell - 3, cell - 3);
+      }
     }
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(ox, oy, gridSize, gridSize);
+
+    // Right panel: 64-bit pHash + Luminance/Sobel Histogram (L7 img-fp-v1)
+    const rx = w * 0.5 + 20;
+    const rw = gridSize;
+    ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+    ctx.strokeRect(rx, oy, rw, gridSize);
+
+    const bars = 16;
+    const bw = (rw - 24) / bars;
+    for (let i = 0; i < bars; i++) {
+      const mag = 0.22 + 0.65 * Math.abs(Math.sin(i * 0.55 + 0.8) * Math.cos(i * 0.23 + tick * 0.015));
+      const bh = mag * (gridSize * 0.56);
+      ctx.fillStyle = layers.l7 ? 'rgba(34, 211, 238, 0.72)' : 'rgba(148, 163, 184, 0.22)';
+      ctx.fillRect(rx + 12 + i * bw + 1.5, oy + gridSize - 14 - bh, bw - 3, bh);
+    }
+
+    // 64-bit pHash strip at top of right box
+    for (let b = 0; b < 32; b++) {
+      const on = ((b * 7 + 3) % 5) < 3;
+      ctx.fillStyle = on ? (layers.l7 ? 'rgba(244, 63, 142, 0.85)' : 'rgba(148,163,184,0.3)') : 'rgba(255,255,255,0.06)';
+      ctx.fillRect(rx + 12 + b * ((rw - 24) / 32), oy + 14, ((rw - 24) / 32) - 1.5, 10);
+    }
+    drawMetadataBrackets(w, h);
+  }
+
+  function renderAudio(w, h, tick) {
+    const padX = 56, padY = 66;
+    const plotW = w - padX * 2;
+    const plotH = h - padY * 2;
+    const bands = 48;
+    const bw = plotW / bands;
+
+    // Highlight 800-4640 Hz QIM payload window
+    const bandStart = padX + plotW * 0.18;
+    const bandWidth = plotW * 0.54;
+    if (layers.l3 || layers.l2) {
+      ctx.fillStyle = 'rgba(244, 63, 142, 0.09)';
+      ctx.fillRect(bandStart, padY, bandWidth, plotH);
+      ctx.strokeStyle = 'rgba(244, 63, 142, 0.45)';
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(bandStart, padY, bandWidth, plotH);
+      ctx.setLineDash([]);
+    }
+
+    // 64-band STFT bars
+    for (let i = 0; i < bands; i++) {
+      const norm = i / bands;
+      const inBand = norm >= 0.18 && norm <= 0.72;
+      const env = Math.sin(norm * Math.PI) * 0.75 + 0.2;
+      const anim = 0.55 + 0.45 * Math.sin(tick * 0.06 + i * 0.42) * Math.cos(tick * 0.025 + i * 0.17);
+      const bh = Math.max(8, env * anim * plotH * 0.82);
+      const x = padX + i * bw + 1.5;
+      const y = padY + plotH - bh;
+      if (inBand && (layers.l3 || layers.l2)) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(244, 63, 142, 0.86)' : 'rgba(34, 211, 238, 0.82)';
+      } else {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+      }
+      ctx.fillRect(x, y, Math.max(2, bw - 3), bh);
+    }
+
+    // Spectral flux L7 overlay curve
+    if (layers.l7) {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60;
+        const x = padX + t * plotW;
+        const y = padY + plotH * 0.34 + Math.sin(t * 14 + tick * 0.05) * 14 + Math.cos(t * 6) * 10;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    drawMetadataBrackets(w, h);
+  }
+
+  let tick = 0;
+  function render() {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (mode === '3d') render3D(w, h, tick);
+    else if (mode === '2d') render2D(w, h, tick);
+    else renderAudio(w, h, tick);
 
     if (!dragging && !reducedMotion) {
       rotY += 0.0045;
@@ -990,11 +1559,12 @@
   requestAnimationFrame(render);
 
   canvas.addEventListener('pointerdown', e => {
+    if (mode !== '3d') return;
     dragging = true; lastX = e.clientX; lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
+    if (!dragging || mode !== '3d') return;
     rotY += (e.clientX - lastX) * 0.008;
     rotX += (e.clientY - lastY) * 0.008;
     lastX = e.clientX; lastY = e.clientY;
@@ -1003,19 +1573,46 @@
   canvas.addEventListener('pointercancel', () => { dragging = false; });
 
   function updateHud() {
-    const active = [];
-    if (layers.l1) active.push('L1 Metadata');
-    if (layers.l2) active.push('L2 geom-radial-qim-v1');
-    if (layers.l3) active.push('L3 tex-dct-qim-v1');
-    if (layers.l7) active.push('L7 geom-fp-v1');
-    document.getElementById('hudPrimary').innerHTML =
-      'ACTIVE: <strong>' + (active.length ? active.join(' + ') : 'Base Wireframe Only') + '</strong>';
-    const m = [];
-    if (layers.l2) m.push('RMSE: <strong>0.000348</strong> (Max 0.000600)');
-    if (layers.l3) m.push('PSNR: <strong>43.04 dB</strong>');
-    if (layers.l7) m.push('FP: <strong>Invariant (T/R/S/Reorder)</strong>');
-    document.getElementById('hudMetric').innerHTML = m.length ? m.join(' &bull; ') : 'Select a layer below to inspect telemetry';
+    const titleEl = document.getElementById('viewportTitle');
+    const primaryEl = document.getElementById('hudPrimary');
+    const metricEl = document.getElementById('hudMetric');
+    const valEl = document.getElementById('hudValidator');
+
+    if (mode === '3d') {
+      titleEl.textContent = 'VIEWPORT // 3D TORUS (1,617 VERTS, DRAG TO ORBIT)';
+      const active = [];
+      if (layers.l1) active.push('L1 Metadata');
+      if (layers.l2) active.push('L2 geom-radial-qim-v1');
+      if (layers.l3) active.push('L3 tex-dct-qim-v1');
+      if (layers.l7) active.push('L7 geom-fp-v1');
+      primaryEl.innerHTML = 'ACTIVE: <strong>' + (active.length ? active.join(' + ') : 'Base Wireframe') + '</strong>';
+      metricEl.innerHTML = 'RMSE: <strong>0.001641</strong> &bull; MAX: <strong>0.004679</strong>';
+      valEl.innerHTML = 'GLTF_VALIDATOR: <strong style="color:var(--emerald)">0 ERR / 0 WARN</strong>';
+    } else if (mode === '2d') {
+      titleEl.textContent = 'VIEWPORT // 2D IMAGE (512x512, 8x8 YCbCr DCT-II)';
+      primaryEl.innerHTML = 'ACTIVE: <strong>tex-dct-qim-v1</strong> + <strong>img-fp-v1</strong>';
+      metricEl.innerHTML = 'PSNR: <strong>40.94 dB</strong> &bull; MAE: <strong>1.75</strong>';
+      valEl.innerHTML = 'EXPORT: <strong style="color:var(--emerald)">LOSSLESS PNG + tEXt</strong>';
+    } else {
+      titleEl.textContent = 'VIEWPORT // AUDIO STFT (44.1 kHz, 64-BAND 800-4640 Hz)';
+      primaryEl.innerHTML = 'ACTIVE: <strong>audio-stft-qim-v1</strong> + <strong>audio-fp-v1</strong>';
+      metricEl.innerHTML = 'SNR: <strong>18.48 dB</strong> &bull; SUITE: <strong>9/9 PASS</strong>';
+      valEl.innerHTML = 'EXPORT: <strong style="color:var(--emerald)">16-BIT PCM WAV + RIFF AHLX</strong>';
+    }
   }
+
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      mode = tab.dataset.mode;
+      document.querySelectorAll('.mode-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      if (mode !== '3d' && !layers.l3) {
+        layers.l3 = true;
+        const l3Btn = document.querySelector('.layer-toggle[data-layer="l3"]');
+        if (l3Btn) l3Btn.setAttribute('aria-pressed', 'true');
+      }
+      updateHud();
+    });
+  });
 
   document.querySelectorAll('.layer-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1027,9 +1624,8 @@
   });
   updateHud();
 
-  // --- 2. Measured Adversarial Benchmark Explorer ---
+  // --- 2. Measured Adversarial Benchmark Explorer (39 real cases) ---
   const cases = [
-    // Geometry PASS (8 attacks)
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'Metadata strip (asset.extras removed)', status: 'PASS', obs: 'L2 geom-radial-qim-v1 recovered 64-bit HMAC payload intact' },
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'Vertex reordering / permutation', status: 'PASS', obs: 'Radial quantile shells invariant to index permutation; L7 invariant' },
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'Rigid 3D translation', status: 'PASS', obs: 'Centroid-normalized radial shells + L7 fingerprint unaffected' },
@@ -1038,33 +1634,28 @@
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'Combined rigid + uniform scale + reorder', status: 'PASS', obs: 'Full compound similarity transform recovered with valid HMAC' },
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: '16-bit vertex quantization', status: 'PASS', obs: 'Quantization error below QIM step threshold; payload intact' },
     { suite: 'Geometry (L2)', cat: 'geom-pass', name: '0.02% RMS Gaussian vertex noise', status: 'PASS', obs: 'Low-amplitude perturbation absorbed by radial shell aggregation' },
-    // Geometry Negative Controls (3)
     { suite: 'Geometry (L2)', cat: 'controls', name: 'wrong_detection_key (negative control)', status: 'CTRL PASS (0 FP)', obs: 'HMAC-SHA-256 verification cleanly rejected; zero false positive' },
     { suite: 'Geometry (L2)', cat: 'controls', name: 'unwatermarked_original (negative control)', status: 'CTRL PASS (0 FP)', obs: 'No watermark reported on untouched source geometry' },
     { suite: 'Geometry (L2)', cat: 'controls', name: 'unrelated_asset (negative control)', status: 'CTRL PASS (0 FP)', obs: 'No watermark reported; L7 baseline similarity = 0.8390' },
-    // Geometry Known Limits / FAIL (5)
-    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'quantization_10bit (10-bit coarse quantization)', status: 'FAIL (Known Limit)', obs: 'L2 watermark defeated; L7 geom-fp-v1 similarity = 0.9998 (vs 0.8390 unrelated)' },
-    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'vertex_noise_0.25pct (0.25% RMS noise)', status: 'FAIL (Known Limit)', obs: 'L2 watermark defeated; L7 geom-fp-v1 similarity = 0.9998 (vs 0.8390 unrelated)' },
-    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'nonuniform_scaling_1.35x (anisotropic scale)', status: 'FAIL (Known Limit)', obs: 'Anisotropic distortion breaks radial shells; L7 geom-fp-v1 = 0.9363' },
-    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'laplacian_smoothing (surface filter)', status: 'FAIL (Known Limit)', obs: 'High-frequency radial offsets attenuated; L7 geom-fp-v1 = 0.9996' },
-    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'partial_geometry_65pct (65% mesh crop)', status: 'FAIL (Known Limit)', obs: 'Centroid & shell distribution shift defeats L2; L7 geom-fp-v1 = 0.8994' },
-    // Texture Suite (5 — conditional on eligible GLB base-color texture)
+    { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'quantization_10bit (10-bit coarse quantization)', status: 'PASS', obs: 'Walsh-Hadamard QIM spread-spectrum across 128 shells recovered payload (0 flips)' },
+    { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'nonuniform_scaling_1.35x (anisotropic scale)', status: 'PASS', obs: 'Affine-invariant Mahalanobis covariance whitening preserves all 128 shells (0 flips)' },
+    { suite: 'Geometry (L2)', cat: 'geom-pass', name: 'laplacian_smoothing (surface filter)', status: 'PASS', obs: 'Weight>=3 Walsh-Hadamard basis rejects smooth curvature drift; recovered (0 flips)' },
+    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'vertex_noise_0.25pct (0.25% RMS noise)', status: 'FAIL (Known Limit)', obs: 'Mahalanobis whitening amplifies isotropic noise on thin Z axis; L7 geom-fp-v1 = 0.9999' },
+    { suite: 'Geometry (L2)', cat: 'geom-fail', name: 'partial_geometry_65pct (65% mesh crop)', status: 'FAIL (Known Limit)', obs: 'Centroid & shell distribution shift defeats L2; L7 geom-fp-v1 = 0.8993' },
     { suite: 'GLB Texture (L3)', cat: 'tex', name: 'texture_jpeg_q80 (JPEG Q80)', status: 'PASS', obs: '8x8 YCbCr mid-frequency DCT-II payload survived Q80 lossy encode' },
     { suite: 'GLB Texture (L3)', cat: 'tex', name: 'texture_crop_75pct (top-left 75% crop)', status: 'PASS', obs: 'Block-aligned DCT-II tiles recovered payload from remaining region' },
     { suite: 'GLB Texture (L3)', cat: 'tex', name: 'texture_brightness_shift (+15 RGB)', status: 'PASS', obs: 'DC luminance shift does not corrupt AC mid-frequency QIM bands' },
     { suite: 'GLB Texture (L3)', cat: 'tex', name: 'texture_resize_50pct_restore (50% down/up)', status: 'PASS', obs: 'Mid-frequency band survived bilinear resample cycle (256x256 base-color texture)' },
     { suite: 'GLB Texture (L3)', cat: 'tex-ctrl', name: 'texture_wrong_key (negative control)', status: 'CTRL PASS (0 FP)', obs: 'Authenticated payload cleanly rejected; zero false positive' },
-    // Standalone 2D Image Suite (9 — docs/benchmarks/pattern-png-standard.json: PSNR 43.04 dB, MAE 1.35)
     { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_metadata_strip_png_roundtrip', status: 'PASS', obs: 'Watermark recovered intact; L7 img-fp-v1 similarity = 0.9868' },
     { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_jpeg_q90 (JPEG Q90)', status: 'PASS', obs: 'Watermark recovered intact; L7 img-fp-v1 similarity = 0.9726' },
     { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_jpeg_q75 (JPEG Q75)', status: 'PASS', obs: 'Watermark recovered intact; L7 img-fp-v1 similarity = 0.9978' },
-    { suite: '2D Image (tex-dct)', cat: 'img-fail', name: 'image_jpeg_q50 (JPEG Q50)', status: 'FAIL (Known Limit)', obs: 'Heavy quantization defeats tex-dct-qim-v1; L7 img-fp-v1 = 0.9848' },
-    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_brightness_plus12 (+12 RGB)', status: 'PASS', obs: 'Watermark recovered intact; L7 img-fp-v1 similarity = 0.9508' },
-    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_crop_75pct (top-left 75% crop)', status: 'PASS', obs: 'Block-aligned DCT tiles recovered watermark; L7 img-fp-v1 = 0.7748' },
-    { suite: '2D Image (tex-dct)', cat: 'img-fail', name: 'image_resize_75pct (75% bilinear downscale)', status: 'FAIL (Known Limit)', obs: '8x8 DCT phase shift defeats watermark; L7 img-fp-v1 = 0.9860' },
+    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_jpeg_q50 (JPEG Q50)', status: 'PASS', obs: 'Dual low-mid DCT pairs (2,1)-(1,2) & (3,1)-(1,3) survived Q50 (0 flips)' },
+    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_brightness_plus12 (+12 RGB)', status: 'PASS', obs: 'Watermark recovered intact (0 flips)' },
+    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_crop_75pct (top-left 75% crop)', status: 'PASS', obs: 'Block-aligned DCT tiles recovered watermark (0 flips)' },
+    { suite: '2D Image (tex-dct)', cat: 'img', name: 'image_resize_75pct (75% bilinear downscale)', status: 'PASS', obs: 'Multi-scale Catmull-Rom restoration recovered payload intact (0 flips)' },
     { suite: '2D Image (tex-dct)', cat: 'img-ctrl', name: 'negative_unwatermarked_image', status: 'CTRL PASS (0 FP)', obs: 'No watermark reported; L7 img-fp-v1 baseline = 1.0000' },
     { suite: '2D Image (tex-dct)', cat: 'img-ctrl', name: 'negative_wrong_key_image', status: 'CTRL PASS (0 FP)', obs: 'HMAC cleanly rejected (0 FP); L7 img-fp-v1 = 0.9868' },
-    // Standalone Audio Suite (9 — docs/benchmarks/synth-wav-standard.json: SNR 19.54 dB)
     { suite: 'Audio (stft-qim)', cat: 'audio', name: 'audio_metadata_strip_wav_roundtrip', status: 'PASS', obs: '64-bit STFT HMAC watermark recovered; L7 audio-fp-v1 = 0.9857' },
     { suite: 'Audio (stft-qim)', cat: 'audio', name: 'audio_gain_0.5x (-6 dB attenuation)', status: 'PASS', obs: 'Relative sub-band ratios invariant to gain; L7 audio-fp-v1 = 0.9857' },
     { suite: 'Audio (stft-qim)', cat: 'audio', name: 'audio_mono_downmix (stereo to mono)', status: 'PASS', obs: 'Channel-symmetric embedding survives downmix; L7 audio-fp-v1 = 0.9857' },
@@ -1078,16 +1669,24 @@
 
   const tbody = document.getElementById('benchBody');
   const rowCount = document.getElementById('rowCount');
+  const searchInput = document.getElementById('benchSearch');
+  let activeFilter = 'all';
 
-  function renderTable(filter) {
+  function renderTable() {
+    const q = (searchInput.value || '').trim().toLowerCase();
     const filtered = cases.filter(c => {
-      if (filter === 'all') return true;
-      if (filter === 'controls') return c.cat === 'controls' || c.cat === 'tex-ctrl' || c.cat === 'img-ctrl' || c.cat === 'audio-ctrl';
-      if (filter === 'geom-fail') return c.cat === 'geom-fail' || c.cat === 'img-fail';
-      if (filter === 'tex') return c.cat === 'tex' || c.cat === 'tex-ctrl';
-      if (filter === 'img') return c.cat === 'img' || c.cat === 'img-fail' || c.cat === 'img-ctrl';
-      if (filter === 'audio') return c.cat === 'audio' || c.cat === 'audio-ctrl';
-      return c.cat === filter;
+      let matchCat = false;
+      if (activeFilter === 'all') matchCat = true;
+      else if (activeFilter === 'controls') matchCat = c.cat === 'controls' || c.cat === 'tex-ctrl' || c.cat === 'img-ctrl' || c.cat === 'audio-ctrl';
+      else if (activeFilter === 'geom-fail') matchCat = c.cat === 'geom-fail' || c.cat === 'img-fail';
+      else if (activeFilter === 'tex') matchCat = c.cat === 'tex' || c.cat === 'tex-ctrl';
+      else if (activeFilter === 'img') matchCat = c.cat === 'img' || c.cat === 'img-fail' || c.cat === 'img-ctrl';
+      else if (activeFilter === 'audio') matchCat = c.cat === 'audio' || c.cat === 'audio-ctrl';
+      else matchCat = c.cat === activeFilter;
+
+      if (!matchCat) return false;
+      if (!q) return true;
+      return (c.suite + ' ' + c.name + ' ' + c.obs + ' ' + c.status).toLowerCase().includes(q);
     });
     rowCount.textContent = `Showing ${filtered.length} of ${cases.length} cases`;
     tbody.innerHTML = filtered.map(c => {
@@ -1102,7 +1701,7 @@
       </tr>`;
     }).join('');
   }
-  renderTable('all');
+  renderTable();
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1112,21 +1711,23 @@
       });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      renderTable(btn.dataset.filter);
+      activeFilter = btn.dataset.filter;
+      renderTable();
     });
   });
+  searchInput.addEventListener('input', renderTable);
 
-  // --- 3. Copy CLI snippet ---
+  // --- 3. Copy CLI Snippet ---
   document.getElementById('copyCliBtn').addEventListener('click', function () {
     const raw = [
-      'assetdna init --vault ./studio-vault',
-      'assetdna generate-fixture --kind torus --output ./hero_torus.glb',
-      'assetdna generate-fixture --kind pattern-png --output ./pattern.png',
-      'assetdna generate-fixture --kind synth-wav --output ./synth.wav',
-      'ADNA_ID=$(assetdna register ./hero_torus.glb --vault ./studio-vault --json | python3 -c "import sys,json; print(json.load(sys.stdin)[\'asset\'][\'display_id\'])")',
-      'assetdna protect "$ADNA_ID" --output ./hero_torus_protected.glb --profile standard --vault ./studio-vault',
-      'assetdna verify ./hero_torus_protected.glb --vault ./studio-vault',
-      'assetdna compare ./hero_torus.glb ./hero_torus_protected.glb --vault ./studio-vault'
+      'assethelix init --vault ./studio-vault',
+      'assethelix generate-fixture --kind torus --output ./hero_torus.glb',
+      'assethelix generate-fixture --kind pattern-png --output ./pattern.png',
+      'assethelix generate-fixture --kind synth-wav --output ./synth.wav',
+      'AHLX_ID=$(assethelix register ./hero_torus.glb --vault ./studio-vault --json | python3 -c "import sys,json; print(json.load(sys.stdin)[\'asset\'][\'display_id\'])")',
+      'assethelix protect "$AHLX_ID" --output ./hero_torus_protected.glb --profile standard --vault ./studio-vault',
+      'assethelix verify ./hero_torus_protected.glb --vault ./studio-vault',
+      'assethelix compare ./hero_torus.glb ./hero_torus_protected.glb --vault ./studio-vault'
     ].join('\n');
     const onCopied = () => {
       this.textContent = 'Copied';
@@ -1154,6 +1755,104 @@
       fallbackCopy();
     }
   });
+
+  // --- 4. Stripe Checkout Wiring ---
+  let billingInterval = 'month';
+  const checkoutStatus = document.getElementById('checkoutStatus');
+  const indiePriceEl = document.getElementById('indiePriceAmount');
+  const studioPriceEl = document.getElementById('studioPriceAmount');
+  const studioSeatsInput = document.getElementById('studioSeatsInput');
+  const intervalButtons = Array.from(document.querySelectorAll('[data-billing-interval]'));
+  const checkoutButtons = Array.from(document.querySelectorAll('[data-checkout-tier]'));
+
+  function billingApiOrigin() {
+    const meta = document.querySelector('meta[name="assethelix-billing-url"]');
+    const configured = (meta && meta.getAttribute('content')) || window.ASSETHELIX_BILLING_URL || '';
+    if (configured.trim()) return configured.trim().replace(/\/$/, '');
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      return 'http://127.0.0.1:4242';
+    }
+    return '';
+  }
+
+  function setCheckoutStatus(msg, isError) {
+    if (!checkoutStatus) return;
+    checkoutStatus.textContent = msg;
+    checkoutStatus.classList.toggle('error', Boolean(isError));
+  }
+
+  function syncIntervalUi() {
+    for (const btn of intervalButtons) {
+      btn.classList.toggle('active', btn.dataset.billingInterval === billingInterval);
+    }
+    if (indiePriceEl) {
+      indiePriceEl.innerHTML = billingInterval === 'year'
+        ? '$199 <span>/ yr</span>'
+        : '$19 <span>/ mo</span>';
+    }
+    if (studioPriceEl) {
+      studioPriceEl.innerHTML = billingInterval === 'year'
+        ? '$590 <span>/ seat / yr</span>'
+        : '$59 <span>/ seat / mo</span>';
+    }
+  }
+
+  for (const btn of intervalButtons) {
+    btn.addEventListener('click', () => {
+      billingInterval = btn.dataset.billingInterval === 'year' ? 'year' : 'month';
+      syncIntervalUi();
+    });
+  }
+
+  // Launch mode vs checkout mode: checkout UI is shown only when a billing service is configured
+  // (or on localhost, where `bun run dev:billing` serves it). Otherwise waitlist/pilot CTAs stay visible.
+  const checkoutEnabled = Boolean(billingApiOrigin());
+  for (const el of document.querySelectorAll('[data-checkout-only]')) el.hidden = !checkoutEnabled;
+  for (const el of document.querySelectorAll('[data-launch-only]')) el.hidden = checkoutEnabled;
+
+  const contactMeta = document.querySelector('meta[name="assethelix-contact-url"]');
+  const contactUrl = ((contactMeta && contactMeta.getAttribute('content')) || '').trim();
+  if (/^(https:\/\/|mailto:)/i.test(contactUrl)) {
+    for (const el of document.querySelectorAll('[data-contact-cta]')) el.setAttribute('href', contactUrl);
+  }
+
+  for (const btn of checkoutButtons) {
+    btn.addEventListener('click', async () => {
+      const origin = billingApiOrigin();
+      if (!origin) {
+        setCheckoutStatus('Billing service URL is not configured for this environment.', true);
+        return;
+      }
+      const tier = btn.dataset.checkoutTier;
+      const seats = tier === 'studio'
+        ? Math.min(Math.max(parseInt((studioSeatsInput && studioSeatsInput.value) || '1', 10) || 1, 1), 500)
+        : 1;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Redirecting to Stripe…';
+      setCheckoutStatus('Creating Stripe Checkout session…', false);
+      try {
+        const res = await fetch(origin + '/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tier, interval: billingInterval, seats })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.url) {
+          throw new Error(data.error || ('Billing service returned HTTP ' + res.status));
+        }
+        window.location.assign(data.url);
+      } catch (err) {
+        setCheckoutStatus(
+          'Checkout unavailable: ' + (err instanceof Error ? err.message : String(err)) +
+          ' (ensure `bun run dev:billing` is running).',
+          true
+        );
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+  }
 })();
 </script>
 </body>

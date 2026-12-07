@@ -1,0 +1,23 @@
+name: Contact Sales / Enterprise Inquiry
+description: Ask about Enterprise air-gapped site licensing, HSM/KMS key custody, or custom formats.
+title: "[Sales / Enterprise] "
+labels: ["sales"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Interested in **AssetHelix Enterprise** (air-gapped site licensing, HSM/KMS custody, C2PA X.509 workflows, or custom pipeline integration)? Note that GitHub issues in this repository are **public** — share only high-level details and we'll move to a private channel.
+  - type: input
+    id: org
+    attributes:
+      label: Organization type & approximate seat count
+      placeholder: e.g. AA game publisher, ~60 artists + CI runners
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What are you looking for?
+      placeholder: Deployment environment (air-gapped, OS), key custody requirements, timeline, or how best to reach you privately.
+    validations:
+      required: true

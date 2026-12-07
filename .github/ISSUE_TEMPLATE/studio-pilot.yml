@@ -1,0 +1,40 @@
+name: Studio Pilot Application
+description: Apply for a free 12-month AssetHelix Studio design-partner pilot for your team.
+title: "[Studio Pilot] "
+labels: ["studio-pilot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We're onboarding 5–10 game, VFX, and audio studios as design partners (free 12-month Studio license + roadmap input in exchange for feedback). Note that GitHub issues here are **public** — omit NDA or confidential project details.
+  - type: input
+    id: role
+    attributes:
+      label: Your role & team size
+      placeholder: e.g. Technical Art Lead, 15-person indie game studio
+    validations:
+      required: true
+  - type: checkboxes
+    id: assets
+    attributes:
+      label: Asset types in your pipeline
+      options:
+        - label: 3D Meshes / PBR Textures
+        - label: 2D Concept Art / UI / Marketing Stills
+        - label: Audio / Dialogue / Music Stems
+  - type: dropdown
+    id: pain
+    attributes:
+      label: Primary use case
+      options:
+        - Tracing leaks sent to outsourcers / playtesters / publishers
+        - Automated CI/CD provenance & manifest signing
+        - Auditing external datasets for our assets
+        - AI training opt-out policies (CAWG / TDMRep / C2PA)
+    validations:
+      required: true
+  - type: textarea
+    id: pipeline
+    attributes:
+      label: Pipeline & engine context (optional)
+      placeholder: e.g. Blender + Unreal 5 + Perforce, Windows workstations, Linux CI runners

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/mtdewwolf/assethelix-releases/security/advisories/new
+    about: Report a security issue privately via GitHub Security Advisories.
+  - name: Landing Page & Measured Benchmarks
+    url: https://mtdewwolf.github.io/assethelix-releases/
+    about: Documentation, architecture overview, and adversarial benchmark results.

@@ -1,4 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#db2777"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AssetHelix Icon">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="55%" stop-color="#0a0d14"/>
+      <stop offset="100%" stop-color="#06080d"/>
+    </linearGradient>
+    <radialGradient id="ambient-mag" cx="24%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#e11d74" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e11d74" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient-cya" cx="78%" cy="82%" r="56%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hex-stroke" x1="90" y1="64" x2="422" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f8e"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="strand-mag" x1="184" y1="126" x2="328" y2="386" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff5ca8"/>
+      <stop offset="55%" stop-color="#e11d74"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="strand-cya" x1="328" y1="126" x2="184" y2="386" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="rung-grad" x1="184" y1="0" x2="328" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f8e"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Squircle Surface -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg-grad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ambient-mag)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ambient-cya)"/>
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="4"/>
+
+  <!-- Subtle Forensic Reticle Ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" stroke-dasharray="6 10"/>
+
+  <!-- Outer Isometric Provenance Hexagon -->
+  <polygon
+    points="256,64 422,160 422,352 256,448 90,352 90,160"
+    fill="#0b0f18"
+    fill-opacity="0.78"
+    stroke="url(#hex-stroke)"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Facet Wireframe Lines -->
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="3">
+    <line x1="256" y1="64" x2="256" y2="448"/>
+    <line x1="90" y1="160" x2="422" y2="352"/>
+    <line x1="422" y1="160" x2="90" y2="352"/>
+  </g>
+
+  <!-- Symmetric Cryptographic Helix Base-Pair Rungs -->
+  <g stroke="url(#rung-grad)" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <line x1="196" y1="158" x2="316" y2="158"/>
+    <line x1="212" y1="202" x2="300" y2="202"/>
+    <line x1="212" y1="310" x2="300" y2="310"/>
+    <line x1="196" y1="354" x2="316" y2="354"/>
+  </g>
+
+  <!-- Symmetric Double Helix Strand A (Magenta: top-left to bottom-right through center) -->
+  <path
+    d="M 188 128 C 188 198, 324 206, 324 256 C 324 306, 188 314, 188 384"
+    fill="none"
+    stroke="url(#strand-mag)"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+
+  <!-- Symmetric Double Helix Strand B (Cyan: top-right to bottom-left through center) -->
+  <path
+    d="M 324 128 C 324 198, 188 206, 188 256 C 188 306, 324 314, 324 384"
+    fill="none"
+    stroke="url(#strand-cya)"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+
+  <!-- Central Verification Key Node -->
+  <circle cx="256" cy="256" r="22" fill="#0a0d14" stroke="#f8fafc" stroke-width="7"/>
+  <circle cx="256" cy="256" r="8" fill="#22d3ee"/>
+
+  <!-- Precision Corner Key Nodes on Hexagon -->
+  <circle cx="256" cy="64" r="10" fill="#f43f8e"/>
+  <circle cx="422" cy="160" r="8" fill="#a855f7"/>
+  <circle cx="422" cy="352" r="10" fill="#22d3ee"/>
+  <circle cx="256" cy="448" r="10" fill="#22d3ee"/>
+  <circle cx="90" cy="352" r="8" fill="#a855f7"/>
+  <circle cx="90" cy="160" r="10" fill="#f43f8e"/>
 </svg>

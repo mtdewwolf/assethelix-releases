@@ -1,0 +1,54 @@
+name: Founding Waitlist (Indie / Pro)
+description: Join the waitlist for signed AssetHelix Studio desktop releases and founding-member licensing.
+title: "[Waitlist] "
+labels: ["waitlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in **AssetHelix Indie / Pro**. Note that GitHub issues in this repository are **public** — share only what you're comfortable posting publicly (your GitHub handle is enough for us to follow up).
+  - type: dropdown
+    id: role
+    attributes:
+      label: Primary role
+      options:
+        - 3D Artist / Modeler
+        - Technical Artist / Pipeline TD
+        - Indie Game Developer
+        - Illustrator / Texture Artist
+        - Sound Designer / Audio Creator
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: assets
+    attributes:
+      label: Asset types you want to protect
+      options:
+        - label: 3D Meshes (GLB / glTF / Blender)
+        - label: 2D Images & Textures (PNG / JPEG / WebP)
+        - label: Audio (WAV / FLAC / MP3 / OGG)
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Biggest pain point
+      options:
+        - Asset ripping / unauthorized resale
+        - Leaks to playtesters or contractors
+        - Unauthorized AI training / scraping
+        - Proving original authorship & provenance
+    validations:
+      required: true
+  - type: checkboxes
+    id: deliverables
+    attributes:
+      label: What do you need most before subscribing?
+      options:
+        - label: Signed AssetHelix Studio desktop installer (macOS / Windows / Linux)
+        - label: Blender add-on
+        - label: CLI is already enough for my workflow
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)
+      placeholder: Tools in your pipeline, OS, formats you wish we supported, etc.
